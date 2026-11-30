@@ -13,39 +13,35 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Descargar el código
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      # Configurar Java
       - name: Setup Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
 
-      # Instalar Flutter
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
 
-      # Instalar dependencias
       - name: Install dependencies
         run: flutter pub get
 
-      # Analizar código
       - name: Analyze code
         run: flutter analyze
 
-      # Generar APK
+      - name: Run tests
+        run: flutter test
+
       - name: Build APK
         run: flutter build apk --release
 
-      # Guardar APK para descargar
       - name: Upload APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: flutter-android-apk
           path: build/app/outputs/flutter-apk/app-release.apk
