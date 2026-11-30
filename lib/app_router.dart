@@ -1,0 +1,43 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'features/home/presentation/views/home_view.dart';
+import 'features/login/presentation/state/auth_providers.dart';
+import 'features/login/presentation/views/login_view.dart';
+
+const _splashPath = '/splash';
+const _loginPath = '/login';
+const _homePath = '/home';
+
+/// Router único; redirige según la sesión de autenticación.
+final routerProvider = Provider<GoRouter>((ref) {
+  final refresh = ValueNotifier<int>(0);
+  ref.listen(authSessionProvider, (_, _) => refresh.value++);
+  ref.onDispose(refresh.dispose);
+
+  final router = GoRouter(
+    initialLocation: _splashPath,
+    refreshListenable: refresh,
+    redirect: (context, state) {
+      final session = ref.read(authSessionProvider);
+      final location = state.matchedLocation;
+
+      if (session.isLoading && !session.hasValue) return _splashPath;
+      final isLoggedIn = session.value != null;
+      if (!isLoggedIn) return location == _loginPath ? null : _loginPath;
+      return location == _homePath ? null : _homePath;
+    },
+    routes: [
+      GoRoute(
+        path: _splashPath,
+        builder: (_, _) =>
+            const Scaffold(body: Center(child: CircularProgressIndicator())),
+      ),
+      GoRoute(path: _loginPath, builder: (_, _) => const LoginView()),
+      GoRoute(path: _homePath, builder: (_, _) => const HomeView()),
+    ],
+  );
+  ref.onDispose(router.dispose);
+  return router;
+});
