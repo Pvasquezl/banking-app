@@ -127,4 +127,5 @@ app.*.symbols
 .agents
 .github/skills
 .github/copilot-instructions.md
+docs/specs
 skills-lock.json
