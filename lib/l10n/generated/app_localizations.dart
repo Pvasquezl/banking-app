@@ -223,6 +223,162 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'No fue posible cerrar la sesión. Inténtalo de nuevo.'**
   String get homeSignOutError;
+
+  /// No description provided for @homeSignOutUnlinkPending.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo desasociar este dispositivo, por lo que la sesión sigue abierta. Inténtalo de nuevo.'**
+  String get homeSignOutUnlinkPending;
+
+  /// No description provided for @homeSignOutAuthPending.
+  ///
+  /// In es, this message translates to:
+  /// **'Este dispositivo ya fue desasociado, pero falta cerrar la sesión. Inténtalo de nuevo.'**
+  String get homeSignOutAuthPending;
+
+  /// No description provided for @loginBlockedPendingUnlink.
+  ///
+  /// In es, this message translates to:
+  /// **'Este dispositivo tiene una desasociación pendiente de otra cuenta. Inicia sesión con esa cuenta para completarla.'**
+  String get loginBlockedPendingUnlink;
+
+  /// No description provided for @deviceRegistering.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrando este dispositivo'**
+  String get deviceRegistering;
+
+  /// No description provided for @deviceSettingPrimary.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiando el dispositivo principal'**
+  String get deviceSettingPrimary;
+
+  /// No description provided for @devicePrimaryStatus.
+  ///
+  /// In es, this message translates to:
+  /// **'Este dispositivo es el principal para recibir notificaciones.'**
+  String get devicePrimaryStatus;
+
+  /// No description provided for @deviceSecondaryStatus.
+  ///
+  /// In es, this message translates to:
+  /// **'Este dispositivo es secundario.'**
+  String get deviceSecondaryStatus;
+
+  /// No description provided for @deviceRetry.
+  ///
+  /// In es, this message translates to:
+  /// **'Reintentar'**
+  String get deviceRetry;
+
+  /// No description provided for @deviceSetPrimaryError.
+  ///
+  /// In es, this message translates to:
+  /// **'No fue posible cambiar el dispositivo principal.'**
+  String get deviceSetPrimaryError;
+
+  /// No description provided for @deviceErrorNetwork.
+  ///
+  /// In es, this message translates to:
+  /// **'No fue posible comunicarse con el servidor. Revisa tu conexión e inténtalo de nuevo.'**
+  String get deviceErrorNetwork;
+
+  /// No description provided for @deviceErrorStorage.
+  ///
+  /// In es, this message translates to:
+  /// **'No fue posible acceder al almacenamiento de este dispositivo.'**
+  String get deviceErrorStorage;
+
+  /// No description provided for @deviceErrorUnlinkPending.
+  ///
+  /// In es, this message translates to:
+  /// **'Hay una desasociación pendiente de este dispositivo. Cierra la sesión para completarla.'**
+  String get deviceErrorUnlinkPending;
+
+  /// No description provided for @deviceErrorAccountMismatch.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta operación pertenece a otra cuenta.'**
+  String get deviceErrorAccountMismatch;
+
+  /// No description provided for @deviceErrorGeneric.
+  ///
+  /// In es, this message translates to:
+  /// **'No fue posible registrar este dispositivo. Inténtalo de nuevo más tarde.'**
+  String get deviceErrorGeneric;
+
+  /// No description provided for @devicePrimaryDialogTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Usar este dispositivo como principal?'**
+  String get devicePrimaryDialogTitle;
+
+  /// No description provided for @devicePrimaryDialogBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya existe otro dispositivo principal. Si continúas, este dispositivo pasará a ser el principal y recibirá las notificaciones.'**
+  String get devicePrimaryDialogBody;
+
+  /// No description provided for @devicePrimaryDialogConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'Convertir en principal'**
+  String get devicePrimaryDialogConfirm;
+
+  /// No description provided for @devicePrimaryDialogDecline.
+  ///
+  /// In es, this message translates to:
+  /// **'Mantener como secundario'**
+  String get devicePrimaryDialogDecline;
+
+  /// No description provided for @notificationsDialogTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Activar notificaciones'**
+  String get notificationsDialogTitle;
+
+  /// No description provided for @notificationsDialogBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Las notificaciones de seguridad y actividad de tu cuenta se recibirán en tu dispositivo principal. Para que este dispositivo pueda mostrarlas, Android te pedirá permiso a continuación.'**
+  String get notificationsDialogBody;
+
+  /// No description provided for @notificationsDialogLater.
+  ///
+  /// In es, this message translates to:
+  /// **'Ahora no'**
+  String get notificationsDialogLater;
+
+  /// No description provided for @notificationsDialogContinue.
+  ///
+  /// In es, this message translates to:
+  /// **'Continuar'**
+  String get notificationsDialogContinue;
+
+  /// No description provided for @notificationsDisabled.
+  ///
+  /// In es, this message translates to:
+  /// **'Las notificaciones están desactivadas en este dispositivo.'**
+  String get notificationsDisabled;
+
+  /// No description provided for @notificationsDisabledPrimary.
+  ///
+  /// In es, this message translates to:
+  /// **'Este es tu dispositivo principal, pero tiene las notificaciones desactivadas: no mostrará las alertas de tu cuenta hasta que las actives.'**
+  String get notificationsDisabledPrimary;
+
+  /// No description provided for @notificationsEnable.
+  ///
+  /// In es, this message translates to:
+  /// **'Solicitar permiso de nuevo'**
+  String get notificationsEnable;
+
+  /// No description provided for @notificationsSettingsHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Para activarlas, abre Ajustes de Android, entra en Aplicaciones, selecciona esta aplicación, abre Notificaciones y permítelas.'**
+  String get notificationsSettingsHelp;
 }
 
 class _AppLocalizationsDelegate

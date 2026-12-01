@@ -2,22 +2,77 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:uuid/uuid.dart';
 
 import 'app.dart';
+import 'features/device_management/data/data_sources/device_functions_data_source.dart';
+import 'features/device_management/data/data_sources/string_key_value_store.dart';
+import 'features/device_management/data/repositories/device_local_store_impl.dart';
+import 'features/device_management/data/repositories/device_repository_impl.dart';
+import 'features/device_management/data/repositories/platform_device_support.dart';
+import 'features/device_management/data/repositories/push_messaging_impl.dart';
+import 'features/device_management/domain/entities/device_result.dart';
+import 'features/device_management/domain/entities/device_support.dart';
+import 'features/device_management/domain/repositories/push_messaging.dart';
+import 'features/device_management/domain/use_cases/manage_notification_permission.dart';
+import 'features/device_management/presentation/state/device_providers.dart';
 import 'features/login/data/data_sources/firebase_auth_data_source.dart';
 import 'features/login/data/repositories/auth_repository_impl.dart';
 import 'features/login/presentation/state/auth_providers.dart';
+import 'features/notifications/data/repositories/fcm_foreground_message_source.dart';
+import 'features/notifications/data/repositories/local_notification_presenter.dart';
+import 'features/notifications/domain/repositories/notification_permission_gate.dart';
+import 'features/notifications/presentation/state/notifications_providers.dart';
 import 'firebase_options.dart';
+
+class _DevicePermissionGate implements NotificationPermissionGate {
+  const _DevicePermissionGate(this._support, this._permission);
+
+  final DeviceSupportPolicy _support;
+  final ManageNotificationPermission _permission;
+
+  @override
+  bool get isSupported => _support.resolve() is DeviceSupported;
+
+  @override
+  Future<bool> canShow() async {
+    final result = await _permission.current();
+    return result is DeviceOk<PushPermission> &&
+        result.value == PushPermission.granted;
+  }
+}
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
+  const support = PlatformDeviceSupport();
+  final push = PushMessagingImpl();
+
   runApp(
     ProviderScope(
       overrides: [
-        authRepositoryProvider.overrideWithValue(
+        ...authProviderOverrides(
           AuthRepositoryImpl(FirebaseAuthDataSource(FirebaseAuth.instance)),
+        ),
+        ...deviceManagementOverrides(
+          repository: DeviceRepositoryImpl(
+            DeviceFunctionsDataSource.firebase(),
+          ),
+          store: DeviceLocalStoreImpl(
+            SharedPreferencesStringStore(),
+            generateId: const Uuid().v4,
+          ),
+          push: push,
+          support: support,
+        ),
+        ...notificationsOverrides(
+          source: FcmForegroundMessageSource(),
+          presenter: LocalNotificationPresenter(),
+          gate: _DevicePermissionGate(
+            support,
+            ManageNotificationPermission(support: support, push: push),
+          ),
         ),
       ],
       child: const BankingApp(),

@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:banking_app/features/login/domain/entities/auth_failure.dart';
-import 'package:banking_app/features/login/domain/entities/auth_user.dart';
+import 'package:banking_app/core/auth/entities/auth_user.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

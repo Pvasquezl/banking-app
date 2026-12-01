@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:banking_app/features/login/domain/entities/auth_failure.dart';
-import 'package:banking_app/features/login/domain/entities/auth_user.dart';
+import 'package:banking_app/core/auth/entities/auth_user.dart';
 import 'package:banking_app/features/login/domain/repositories/auth_repository.dart';
 
 /// Fake manual: permite controlar sesión, resultado y contar llamadas.

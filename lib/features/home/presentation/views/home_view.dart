@@ -2,7 +2,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../../device_management/presentation/widgets/device_status_panel.dart';
 import '../../../login/presentation/state/sign_out_notifier.dart';
+
+/// Mensaje del último intento de cierre de sesión; `null` si no hubo error.
+String? _signOutMessage(AppLocalizations l10n, SignOutState state) {
+  if (state.blockedByPrecondition) return l10n.homeSignOutUnlinkPending;
+  if (state.failure == null) return null;
+  return state.preconditionConfirmed
+      ? l10n.homeSignOutAuthPending
+      : l10n.homeSignOutError;
+}
 
 class HomeView extends ConsumerWidget {
   const HomeView({super.key});
@@ -18,13 +28,24 @@ class HomeView extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(l10n.homeWelcome),
+            const SizedBox(height: 16),
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 24),
+              child: DeviceStatusPanel(),
+            ),
             const SizedBox(height: 24),
-            if (state.failure != null) ...[
-              Semantics(
-                liveRegion: true,
-                child: Text(
-                  l10n.homeSignOutError,
-                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+            if (_signOutMessage(l10n, state) case final message?) ...[
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    message,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                  ),
                 ),
               ),
               const SizedBox(height: 16),
