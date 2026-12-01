@@ -23,7 +23,8 @@ jobs:
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '17'
+          # El lint de Android (AGP 9) usa List.removeLast(), disponible desde Java 21.
+          java-version: '21'
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
