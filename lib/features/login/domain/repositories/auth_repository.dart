@@ -1,4 +1,4 @@
-import '../entities/auth_user.dart';
+import '../../../../core/auth/entities/auth_user.dart';
 
 /// Contrato de autenticación con correo y contraseña.
 abstract interface class AuthRepository {

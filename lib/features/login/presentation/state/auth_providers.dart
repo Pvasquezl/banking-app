@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 
-import '../../domain/entities/auth_user.dart';
+import '../../../../core/auth/auth_session_provider.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../../domain/use_cases/sign_in_with_email.dart';
 import '../../domain/use_cases/sign_out.dart';
@@ -10,15 +11,24 @@ final authRepositoryProvider = Provider<AuthRepository>(
   (ref) => throw UnimplementedError('authRepositoryProvider no inicializado'),
 );
 
+/// Conecta [repository] con los providers compartidos de `core/auth`.
+List<Override> authProviderOverrides(AuthRepository repository) => [
+  authRepositoryProvider.overrideWithValue(repository),
+  authStateStreamProvider.overrideWith(
+    (ref) => ref.watch(authRepositoryProvider).authStateChanges(),
+  ),
+];
+
 final signInWithEmailProvider = Provider<SignInWithEmail>(
-  (ref) => SignInWithEmail(ref.watch(authRepositoryProvider)),
+  (ref) => SignInWithEmail(
+    ref.watch(authRepositoryProvider),
+    ref.watch(signInGuardProvider),
+  ),
 );
 
 final signOutProvider = Provider<SignOut>(
-  (ref) => SignOut(ref.watch(authRepositoryProvider)),
-);
-
-/// Sesión actual: `loading` hasta que Firebase restaura el estado, luego usuario o `null`.
-final authSessionProvider = StreamProvider<AuthUser?>(
-  (ref) => ref.watch(authRepositoryProvider).authStateChanges(),
+  (ref) => SignOut(
+    ref.watch(authRepositoryProvider),
+    ref.watch(signOutPreconditionProvider),
+  ),
 );

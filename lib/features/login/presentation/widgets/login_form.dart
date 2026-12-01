@@ -85,12 +85,14 @@ class _LoginFormState extends ConsumerState<LoginForm> {
               ),
             ),
           ),
-          if (state.failure != null) ...[
+          if (state.failure != null || state.blockedByPendingUnlink) ...[
             const SizedBox(height: 16),
             Semantics(
               liveRegion: true,
               child: Text(
-                _failureMessage(l10n, state.failure!),
+                state.blockedByPendingUnlink
+                    ? l10n.loginBlockedPendingUnlink
+                    : _failureMessage(l10n, state.failure!),
                 style: TextStyle(color: theme.colorScheme.error),
               ),
             ),

@@ -76,4 +76,98 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get homeSignOutError =>
       'No fue posible cerrar la sesión. Inténtalo de nuevo.';
+
+  @override
+  String get homeSignOutUnlinkPending =>
+      'No se pudo desasociar este dispositivo, por lo que la sesión sigue abierta. Inténtalo de nuevo.';
+
+  @override
+  String get homeSignOutAuthPending =>
+      'Este dispositivo ya fue desasociado, pero falta cerrar la sesión. Inténtalo de nuevo.';
+
+  @override
+  String get loginBlockedPendingUnlink =>
+      'Este dispositivo tiene una desasociación pendiente de otra cuenta. Inicia sesión con esa cuenta para completarla.';
+
+  @override
+  String get deviceRegistering => 'Registrando este dispositivo';
+
+  @override
+  String get deviceSettingPrimary => 'Cambiando el dispositivo principal';
+
+  @override
+  String get devicePrimaryStatus =>
+      'Este dispositivo es el principal para recibir notificaciones.';
+
+  @override
+  String get deviceSecondaryStatus => 'Este dispositivo es secundario.';
+
+  @override
+  String get deviceRetry => 'Reintentar';
+
+  @override
+  String get deviceSetPrimaryError =>
+      'No fue posible cambiar el dispositivo principal.';
+
+  @override
+  String get deviceErrorNetwork =>
+      'No fue posible comunicarse con el servidor. Revisa tu conexión e inténtalo de nuevo.';
+
+  @override
+  String get deviceErrorStorage =>
+      'No fue posible acceder al almacenamiento de este dispositivo.';
+
+  @override
+  String get deviceErrorUnlinkPending =>
+      'Hay una desasociación pendiente de este dispositivo. Cierra la sesión para completarla.';
+
+  @override
+  String get deviceErrorAccountMismatch =>
+      'Esta operación pertenece a otra cuenta.';
+
+  @override
+  String get deviceErrorGeneric =>
+      'No fue posible registrar este dispositivo. Inténtalo de nuevo más tarde.';
+
+  @override
+  String get devicePrimaryDialogTitle =>
+      '¿Usar este dispositivo como principal?';
+
+  @override
+  String get devicePrimaryDialogBody =>
+      'Ya existe otro dispositivo principal. Si continúas, este dispositivo pasará a ser el principal y recibirá las notificaciones.';
+
+  @override
+  String get devicePrimaryDialogConfirm => 'Convertir en principal';
+
+  @override
+  String get devicePrimaryDialogDecline => 'Mantener como secundario';
+
+  @override
+  String get notificationsDialogTitle => 'Activar notificaciones';
+
+  @override
+  String get notificationsDialogBody =>
+      'Las notificaciones de seguridad y actividad de tu cuenta se recibirán en tu dispositivo principal. Para que este dispositivo pueda mostrarlas, Android te pedirá permiso a continuación.';
+
+  @override
+  String get notificationsDialogLater => 'Ahora no';
+
+  @override
+  String get notificationsDialogContinue => 'Continuar';
+
+  @override
+  String get notificationsDisabled =>
+      'Las notificaciones están desactivadas en este dispositivo.';
+
+  @override
+  String get notificationsDisabledPrimary =>
+      'Este es tu dispositivo principal, pero tiene las notificaciones desactivadas: no mostrará las alertas de tu cuenta hasta que las actives.';
+
+  @override
+  String get notificationsEnable => 'Solicitar permiso de nuevo';
+
+  @override
+  String get notificationsSettingsHelp =>
+      'Para activarlas, abre Ajustes de Android, entra en Aplicaciones, selecciona esta aplicación, abre Notificaciones y permítelas.';
 }

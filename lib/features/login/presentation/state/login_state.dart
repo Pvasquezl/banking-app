@@ -8,10 +8,14 @@ class LoginState {
     this.emailError,
     this.passwordError,
     this.failure,
+    this.blockedByPendingUnlink = false,
   });
 
   final bool isLoading;
   final LoginFieldError? emailError;
   final LoginFieldError? passwordError;
   final AuthFailure? failure;
+
+  /// Otra cuenta tiene una desvinculación pendiente en esta instalación.
+  final bool blockedByPendingUnlink;
 }

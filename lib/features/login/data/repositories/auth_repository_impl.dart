@@ -1,7 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 
 import '../../domain/entities/auth_failure.dart';
-import '../../domain/entities/auth_user.dart';
+import '../../../../core/auth/entities/auth_user.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../data_sources/firebase_auth_data_source.dart';
 import '../models/auth_user_model.dart';

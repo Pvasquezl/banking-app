@@ -1,3 +1,4 @@
+import 'package:banking_app/core/auth/sign_in_guard.dart';
 import 'package:banking_app/features/login/data/repositories/auth_repository_impl.dart';
 import 'package:banking_app/features/login/domain/entities/auth_failure.dart';
 import 'package:banking_app/features/login/domain/use_cases/sign_in_with_email.dart';
@@ -12,7 +13,7 @@ void main() {
 
     setUp(() {
       repo = FakeAuthRepository();
-      useCase = SignInWithEmail(repo);
+      useCase = SignInWithEmail(repo, const AllowAllSignInGuard());
     });
 
     test('campos vacíos no llaman al repositorio', () async {
