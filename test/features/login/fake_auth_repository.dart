@@ -6,13 +6,21 @@ import 'package:banking_app/features/login/domain/repositories/auth_repository.d
 
 /// Fake manual: permite controlar sesión, resultado y contar llamadas.
 class FakeAuthRepository implements AuthRepository {
-  FakeAuthRepository({AuthUser? initialUser, this.failure, this.delay})
-    : _current = initialUser;
+  FakeAuthRepository({
+    AuthUser? initialUser,
+    this.failure,
+    this.delay,
+    this.signOutFailure,
+    this.signOutDelay,
+  }) : _current = initialUser;
 
   AuthUser? _current;
   AuthFailure? failure;
   Completer<void>? delay;
+  AuthFailure? signOutFailure;
+  Completer<void>? signOutDelay;
   int signInCalls = 0;
+  int signOutCalls = 0;
   final _controller = StreamController<AuthUser?>.broadcast();
 
   @override
@@ -34,5 +42,15 @@ class FakeAuthRepository implements AuthRepository {
     _current = user;
     _controller.add(user);
     return user;
+  }
+
+  @override
+  Future<void> signOut() async {
+    signOutCalls++;
+    await signOutDelay?.future;
+    final error = signOutFailure;
+    if (error != null) throw error;
+    _current = null;
+    _controller.add(null);
   }
 }

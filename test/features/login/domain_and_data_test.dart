@@ -57,6 +57,10 @@ void main() {
     );
     expect(mapFirebaseAuthCode('user-disabled'), isA<UserDisabledFailure>());
     expect(
+      mapFirebaseAuthCode('too-many-requests'),
+      isA<TooManyRequestsFailure>(),
+    );
+    expect(
       mapFirebaseAuthCode('network-request-failed'),
       isA<NetworkFailure>(),
     );

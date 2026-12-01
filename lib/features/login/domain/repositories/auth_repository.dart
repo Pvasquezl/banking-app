@@ -10,4 +10,7 @@ abstract interface class AuthRepository {
     required String email,
     required String password,
   });
+
+  /// Cierra la sesión activa; lanza un `AuthFailure` si no es posible.
+  Future<void> signOut();
 }

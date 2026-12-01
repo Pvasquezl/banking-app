@@ -22,4 +22,6 @@ class FirebaseAuthDataSource {
     }
     return user;
   }
+
+  Future<void> signOut() => _auth.signOut();
 }

@@ -18,6 +18,11 @@ final class UserDisabledFailure extends AuthFailure {
   const UserDisabledFailure();
 }
 
+/// Demasiados intentos; el servicio bloqueó temporalmente la operación.
+final class TooManyRequestsFailure extends AuthFailure {
+  const TooManyRequestsFailure();
+}
+
 /// Cualquier otro error no previsto.
 final class UnknownAuthFailure extends AuthFailure {
   const UnknownAuthFailure();

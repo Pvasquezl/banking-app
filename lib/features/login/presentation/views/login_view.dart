@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../l10n/generated/app_localizations.dart';
 import '../widgets/login_form.dart';
 
 class LoginView extends StatelessWidget {
@@ -26,7 +27,7 @@ class LoginView extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'Bienvenido',
+                    AppLocalizations.of(context).loginWelcome,
                     textAlign: TextAlign.center,
                     style: theme.textTheme.headlineMedium,
                   ),

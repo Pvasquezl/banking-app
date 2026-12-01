@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../l10n/generated/app_localizations.dart';
 import '../../domain/entities/auth_failure.dart';
 import '../../domain/use_cases/sign_in_with_email.dart';
 import '../state/login_notifier.dart';
@@ -39,6 +40,7 @@ class _LoginFormState extends ConsumerState<LoginForm> {
   Widget build(BuildContext context) {
     final state = ref.watch(loginNotifierProvider);
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
 
     return AutofillGroup(
       child: Column(
@@ -52,9 +54,9 @@ class _LoginFormState extends ConsumerState<LoginForm> {
             autofillHints: const [AutofillHints.email],
             onSubmitted: (_) => _passwordFocus.requestFocus(),
             decoration: InputDecoration(
-              labelText: 'Correo electrónico',
+              labelText: l10n.loginEmailLabel,
               prefixIcon: const Icon(Icons.email_outlined),
-              errorText: _fieldMessage(state.emailError, 'correo electrónico'),
+              errorText: _emailMessage(l10n, state.emailError),
             ),
           ),
           const SizedBox(height: 16),
@@ -67,11 +69,13 @@ class _LoginFormState extends ConsumerState<LoginForm> {
             autofillHints: const [AutofillHints.password],
             onSubmitted: (_) => _submit(),
             decoration: InputDecoration(
-              labelText: 'Contraseña',
+              labelText: l10n.loginPasswordLabel,
               prefixIcon: const Icon(Icons.lock_outline),
-              errorText: _fieldMessage(state.passwordError, 'contraseña'),
+              errorText: _passwordMessage(l10n, state.passwordError),
               suffixIcon: IconButton(
-                tooltip: _obscure ? 'Mostrar contraseña' : 'Ocultar contraseña',
+                tooltip: _obscure
+                    ? l10n.loginShowPassword
+                    : l10n.loginHidePassword,
                 icon: Icon(
                   _obscure
                       ? Icons.visibility_outlined
@@ -86,7 +90,7 @@ class _LoginFormState extends ConsumerState<LoginForm> {
             Semantics(
               liveRegion: true,
               child: Text(
-                _failureMessage(state.failure!),
+                _failureMessage(l10n, state.failure!),
                 style: TextStyle(color: theme.colorScheme.error),
               ),
             ),
@@ -95,35 +99,40 @@ class _LoginFormState extends ConsumerState<LoginForm> {
           FilledButton(
             onPressed: state.isLoading ? null : _submit,
             child: state.isLoading
-                ? const SizedBox(
+                ? SizedBox(
                     height: 20,
                     width: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2),
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      semanticsLabel: l10n.commonLoading,
+                    ),
                   )
-                : const Text('Iniciar sesión'),
+                : Text(l10n.loginSubmit),
           ),
           const SizedBox(height: 8),
           // La recuperación de contraseña está fuera del alcance de esta historia.
-          TextButton(
-            onPressed: null,
-            child: const Text('¿Olvidaste tu contraseña?'),
-          ),
+          TextButton(onPressed: null, child: Text(l10n.loginForgotPassword)),
         ],
       ),
     );
   }
 }
 
-String? _fieldMessage(LoginFieldError? error, String field) => switch (error) {
-  null => null,
-  LoginFieldError.empty => 'Ingresa tu $field',
-  LoginFieldError.invalidFormat => 'Ingresa un correo electrónico válido',
-};
+String? _emailMessage(AppLocalizations l10n, LoginFieldError? error) =>
+    switch (error) {
+      null => null,
+      LoginFieldError.empty => l10n.loginEmailRequired,
+      LoginFieldError.invalidFormat => l10n.loginEmailInvalid,
+    };
 
-String _failureMessage(AuthFailure failure) => switch (failure) {
-  InvalidCredentialsFailure() => 'El correo o la contraseña no son válidos.',
-  NetworkFailure() => 'No fue posible completar la operación. Revisa tu conexión e inténtalo de nuevo.',
-  UserDisabledFailure() => 'No puedes acceder con esta cuenta.',
-  UnknownAuthFailure() =>
-    'Ocurrió un error inesperado. Inténtalo de nuevo más tarde.',
-};
+String? _passwordMessage(AppLocalizations l10n, LoginFieldError? error) =>
+    error == null ? null : l10n.loginPasswordRequired;
+
+String _failureMessage(AppLocalizations l10n, AuthFailure failure) =>
+    switch (failure) {
+      InvalidCredentialsFailure() => l10n.loginInvalidCredentials,
+      NetworkFailure() => l10n.loginNetworkError,
+      UserDisabledFailure() => l10n.loginUserDisabled,
+      TooManyRequestsFailure() => l10n.loginTooManyRequests,
+      UnknownAuthFailure() => l10n.loginUnknownError,
+    };

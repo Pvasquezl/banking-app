@@ -30,6 +30,15 @@ class AuthRepositoryImpl implements AuthRepository {
       throw mapFirebaseAuthCode(e.code);
     }
   }
+
+  @override
+  Future<void> signOut() async {
+    try {
+      await _dataSource.signOut();
+    } on FirebaseAuthException catch (e) {
+      throw mapFirebaseAuthCode(e.code);
+    }
+  }
 }
 
 /// Traduce un código de `FirebaseAuthException` a un fallo de dominio.
@@ -40,5 +49,6 @@ AuthFailure mapFirebaseAuthCode(String code) => switch (code) {
   'invalid-email' => const InvalidCredentialsFailure(),
   'user-disabled' => const UserDisabledFailure(),
   'network-request-failed' => const NetworkFailure(),
+  'too-many-requests' => const TooManyRequestsFailure(),
   _ => const UnknownAuthFailure(),
 };

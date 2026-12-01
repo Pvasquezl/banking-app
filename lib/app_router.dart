@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'features/home/presentation/views/home_view.dart';
 import 'features/login/presentation/state/auth_providers.dart';
 import 'features/login/presentation/views/login_view.dart';
+import 'l10n/generated/app_localizations.dart';
 
 const _splashPath = '/splash';
 const _loginPath = '/login';
@@ -31,8 +32,13 @@ final routerProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(
         path: _splashPath,
-        builder: (_, _) =>
-            const Scaffold(body: Center(child: CircularProgressIndicator())),
+        builder: (context, _) => Scaffold(
+          body: Center(
+            child: CircularProgressIndicator(
+              semanticsLabel: AppLocalizations.of(context).sessionRestoring,
+            ),
+          ),
+        ),
       ),
       GoRoute(path: _loginPath, builder: (_, _) => const LoginView()),
       GoRoute(path: _homePath, builder: (_, _) => const HomeView()),
