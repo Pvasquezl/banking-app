@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app_router.dart';
 import 'features/device_management/presentation/state/device_providers.dart';
+import 'features/notifications/presentation/state/notifications_providers.dart';
 import 'l10n/generated/app_localizations.dart';
 
 /// Idioma usado cuando el del dispositivo no está soportado.
@@ -16,6 +17,8 @@ class BankingApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // Mantiene vivo el coordinador, que sigue a la sesión (login y restauración).
     ref.watch(deviceSessionCoordinatorProvider);
+    // Mantiene vivo el único listener de notificaciones en primer plano.
+    ref.watch(foregroundNotificationServiceProvider);
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),

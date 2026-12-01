@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../device_management/device_harness.dart';
+import '../notifications/fakes.dart';
 import 'fake_auth_repository.dart';
 
 /// Monta la app con el fake y simula el idioma del dispositivo (español por defecto).
@@ -16,6 +17,7 @@ Future<void> pumpApp(
   FakeAuthRepository repo, {
   Locale locale = const Locale('es'),
   DeviceHarness? device,
+  NotificationsHarness? notifications,
   bool settle = true,
   List<Override> extraOverrides = const [],
 }) async {
@@ -26,6 +28,7 @@ Future<void> pumpApp(
       overrides: [
         ...authProviderOverrides(repo),
         ...(device ?? DeviceHarness(supported: false)).overrides,
+        ...(notifications ?? NotificationsHarness()).overrides,
         ...extraOverrides,
       ],
       child: const BankingApp(),
