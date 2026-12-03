@@ -23,7 +23,7 @@ const _signOut = 'Cerrar sesión';
 const _retry = 'Reintentar';
 
 Future<void> _signOutTap(WidgetTester tester) async {
-  await tester.tap(find.text(_signOut));
+  await tester.tap(find.byTooltip(_signOut));
   await tester.pumpAndSettle();
 }
 
@@ -86,7 +86,7 @@ void main() {
       expect(device.push.refreshSubscriptions, 0);
       expect(device.keyValues.values, isEmpty);
       expect(find.text(_primary), findsNothing);
-      expect(find.text(_signOut), findsOneWidget);
+      expect(find.byTooltip(_signOut), findsOneWidget);
     });
 
     testWidgets('muestra el indicador mientras registra', (tester) async {
@@ -117,7 +117,7 @@ void main() {
       await pumpApp(tester, auth, device: device);
 
       expect(find.textContaining('No fue posible comunicarse'), findsOneWidget);
-      expect(find.text(_signOut), findsOneWidget);
+      expect(find.byTooltip(_signOut), findsOneWidget);
       await tester.pump(const Duration(minutes: 5));
       expect(device.repository.registerCalls, hasLength(1));
       expect(auth.signOutCalls, 0);
@@ -241,7 +241,7 @@ void main() {
       await pumpApp(tester, auth, device: device);
       device.repository.unregisterGates.add(gate);
 
-      await tester.tap(find.text(_signOut));
+      await tester.tap(find.byTooltip(_signOut));
       await tester.pump(const Duration(milliseconds: 50));
       expect(device.repository.unregisterCalls, hasLength(1));
       expect(auth.signOutCalls, 0);

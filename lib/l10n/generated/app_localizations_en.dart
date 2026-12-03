@@ -165,4 +165,104 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get notificationsSettingsHelp =>
       'To turn them on, open Android Settings, go to Apps, select this app, open Notifications and allow them.';
+
+  @override
+  String get homeGreeting => 'Welcome back,';
+
+  @override
+  String get homeUserFallback => 'User';
+
+  @override
+  String get homeAccountsTitle => 'Accounts';
+
+  @override
+  String get homeTransactionsTitle => 'Transactions';
+
+  @override
+  String get homeActionSend => 'Send';
+
+  @override
+  String get homeActionReceive => 'Receive';
+
+  @override
+  String get homeActionMovements => 'Movements';
+
+  @override
+  String get homeRetry => 'Retry';
+
+  @override
+  String get homeOfflineData =>
+      'Showing data saved on this device; it may be out of date.';
+
+  @override
+  String get homeAccountsEmptyTitle => 'You have no active accounts yet';
+
+  @override
+  String get homeAccountsEmptyBody => 'Your active accounts will appear here.';
+
+  @override
+  String get homeAccountsError => 'We could not load your accounts.';
+
+  @override
+  String get homeTransactionsEmpty => 'There are no recent transactions yet.';
+
+  @override
+  String get homeTransactionsError => 'We could not load your transactions.';
+
+  @override
+  String homeCarouselPosition(int current, int total) {
+    return 'Item $current of $total';
+  }
+
+  @override
+  String get accountTypeCard => 'Card';
+
+  @override
+  String get accountTypeSavings => 'Savings';
+
+  @override
+  String get accountTypeMonetary => 'Checking';
+
+  @override
+  String get accountStatusActive => 'Active';
+
+  @override
+  String get accountStatusInactive => 'Inactive';
+
+  @override
+  String get accountStatusBlocked => 'Blocked';
+
+  @override
+  String get cardHolderLabel => 'Card holder';
+
+  @override
+  String get cardExpiryLabel => 'Expires';
+
+  @override
+  String cardLast4(String last4) {
+    return '•••• $last4';
+  }
+
+  @override
+  String cardSemantics(String brand, String last4, String balance) {
+    return '$brand card ending in $last4, $balance';
+  }
+
+  @override
+  String get transactionStatusPending => 'Pending';
+
+  @override
+  String get transactionStatusFailed => 'Failed';
+
+  @override
+  String get transactionStatusReversed => 'Reversed';
+
+  @override
+  String get transactionIncoming => 'Incoming';
+
+  @override
+  String get transactionOutgoing => 'Outgoing';
+
+  @override
+  String get transactionInternal => 'Between your accounts';
 }

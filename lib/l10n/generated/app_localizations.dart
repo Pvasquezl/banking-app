@@ -379,6 +379,192 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Para activarlas, abre Ajustes de Android, entra en Aplicaciones, selecciona esta aplicación, abre Notificaciones y permítelas.'**
   String get notificationsSettingsHelp;
+
+  /// No description provided for @homeGreeting.
+  ///
+  /// In es, this message translates to:
+  /// **'Bienvenido de nuevo,'**
+  String get homeGreeting;
+
+  /// No description provided for @homeUserFallback.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario'**
+  String get homeUserFallback;
+
+  /// No description provided for @homeAccountsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuentas'**
+  String get homeAccountsTitle;
+
+  /// No description provided for @homeTransactionsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Transacciones'**
+  String get homeTransactionsTitle;
+
+  /// No description provided for @homeActionSend.
+  ///
+  /// In es, this message translates to:
+  /// **'Enviar'**
+  String get homeActionSend;
+
+  /// No description provided for @homeActionReceive.
+  ///
+  /// In es, this message translates to:
+  /// **'Recibir'**
+  String get homeActionReceive;
+
+  /// No description provided for @homeActionMovements.
+  ///
+  /// In es, this message translates to:
+  /// **'Movimientos'**
+  String get homeActionMovements;
+
+  /// No description provided for @homeRetry.
+  ///
+  /// In es, this message translates to:
+  /// **'Reintentar'**
+  String get homeRetry;
+
+  /// No description provided for @homeOfflineData.
+  ///
+  /// In es, this message translates to:
+  /// **'Mostrando datos guardados en el dispositivo; pueden no estar actualizados.'**
+  String get homeOfflineData;
+
+  /// No description provided for @homeAccountsEmptyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no tienes cuentas activas'**
+  String get homeAccountsEmptyTitle;
+
+  /// No description provided for @homeAccountsEmptyBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuando tengas una cuenta activa aparecerá aquí.'**
+  String get homeAccountsEmptyBody;
+
+  /// No description provided for @homeAccountsError.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos cargar tus cuentas.'**
+  String get homeAccountsError;
+
+  /// No description provided for @homeTransactionsEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay transacciones recientes.'**
+  String get homeTransactionsEmpty;
+
+  /// No description provided for @homeTransactionsError.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos cargar tus transacciones.'**
+  String get homeTransactionsError;
+
+  /// Etiqueta de accesibilidad del indicador del carrusel
+  ///
+  /// In es, this message translates to:
+  /// **'Elemento {current} de {total}'**
+  String homeCarouselPosition(int current, int total);
+
+  /// No description provided for @accountTypeCard.
+  ///
+  /// In es, this message translates to:
+  /// **'Tarjeta'**
+  String get accountTypeCard;
+
+  /// No description provided for @accountTypeSavings.
+  ///
+  /// In es, this message translates to:
+  /// **'Ahorro'**
+  String get accountTypeSavings;
+
+  /// No description provided for @accountTypeMonetary.
+  ///
+  /// In es, this message translates to:
+  /// **'Monetaria'**
+  String get accountTypeMonetary;
+
+  /// No description provided for @accountStatusActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Activa'**
+  String get accountStatusActive;
+
+  /// No description provided for @accountStatusInactive.
+  ///
+  /// In es, this message translates to:
+  /// **'Inactiva'**
+  String get accountStatusInactive;
+
+  /// No description provided for @accountStatusBlocked.
+  ///
+  /// In es, this message translates to:
+  /// **'Bloqueada'**
+  String get accountStatusBlocked;
+
+  /// No description provided for @cardHolderLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Titular'**
+  String get cardHolderLabel;
+
+  /// No description provided for @cardExpiryLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Vence'**
+  String get cardExpiryLabel;
+
+  /// Últimos cuatro dígitos de la tarjeta
+  ///
+  /// In es, this message translates to:
+  /// **'•••• {last4}'**
+  String cardLast4(String last4);
+
+  /// Etiqueta de accesibilidad de la tarjeta destacada
+  ///
+  /// In es, this message translates to:
+  /// **'Tarjeta {brand} terminada en {last4}, {balance}'**
+  String cardSemantics(String brand, String last4, String balance);
+
+  /// No description provided for @transactionStatusPending.
+  ///
+  /// In es, this message translates to:
+  /// **'Pendiente'**
+  String get transactionStatusPending;
+
+  /// No description provided for @transactionStatusFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'Fallida'**
+  String get transactionStatusFailed;
+
+  /// No description provided for @transactionStatusReversed.
+  ///
+  /// In es, this message translates to:
+  /// **'Revertida'**
+  String get transactionStatusReversed;
+
+  /// No description provided for @transactionIncoming.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingreso'**
+  String get transactionIncoming;
+
+  /// No description provided for @transactionOutgoing.
+  ///
+  /// In es, this message translates to:
+  /// **'Egreso'**
+  String get transactionOutgoing;
+
+  /// No description provided for @transactionInternal.
+  ///
+  /// In es, this message translates to:
+  /// **'Entre tus cuentas'**
+  String get transactionInternal;
 }
 
 class _AppLocalizationsDelegate
