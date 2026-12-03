@@ -1,10 +1,10 @@
 import '../entities/bank_transaction.dart';
 
-/// Sentido de un movimiento desde la perspectiva del usuario.
-enum TransactionDirection { incoming, outgoing, internal }
+export '../entities/bank_transaction.dart' show TransactionDirection;
 
-/// Determina el sentido por la relación entre origen, destino y las cuentas del
-/// usuario. Solo si ninguna cuenta coincide recurre al tipo del movimiento.
+/// Usa el sentido declarado por el backend cuando existe; si no, lo determina por
+/// la relación entre origen, destino y las cuentas del usuario. Solo si ninguna
+/// cuenta coincide recurre al tipo del movimiento.
 class ResolveTransactionDirection {
   const ResolveTransactionDirection();
 
@@ -12,6 +12,8 @@ class ResolveTransactionDirection {
     BankTransaction transaction,
     Set<String> ownAccountIds,
   ) {
+    final declared = transaction.direction;
+    if (declared != null) return declared;
     final fromOwn = ownAccountIds.contains(transaction.fromAccountId);
     final toOwn = ownAccountIds.contains(transaction.toAccountId);
     if (fromOwn && toOwn) return TransactionDirection.internal;

@@ -32,6 +32,7 @@ class Account {
     required this.isPrimary,
     required this.sortOrder,
     this.card,
+    this.accountNumber,
   });
 
   final String id;
@@ -46,6 +47,11 @@ class Account {
 
   /// Presente únicamente cuando [type] es [AccountType.card].
   final CardDetails? card;
+
+  /// Número completo de diez dígitos; `null` en documentos antiguos o inválidos.
+  /// Es el identificador de destino de las transferencias y nunca se deriva de
+  /// [maskedNumber].
+  final String? accountNumber;
 }
 
 /// Cuentas recibidas y si provienen de la caché local (sin confirmar con el servidor).

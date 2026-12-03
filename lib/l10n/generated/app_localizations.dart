@@ -571,6 +571,300 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Entre tus cuentas'**
   String get transactionInternal;
+
+  /// No description provided for @transfersTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Transferir'**
+  String get transfersTitle;
+
+  /// No description provided for @transfersSourceLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuenta de origen'**
+  String get transfersSourceLabel;
+
+  /// No description provided for @transfersDestinationLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuenta de destino'**
+  String get transfersDestinationLabel;
+
+  /// No description provided for @transfersSelectSource.
+  ///
+  /// In es, this message translates to:
+  /// **'Selecciona la cuenta de origen'**
+  String get transfersSelectSource;
+
+  /// No description provided for @transfersSelectDestination.
+  ///
+  /// In es, this message translates to:
+  /// **'Selecciona el destino'**
+  String get transfersSelectDestination;
+
+  /// Saldo orientativo de la cuenta de origen
+  ///
+  /// In es, this message translates to:
+  /// **'Saldo disponible: {amount}'**
+  String transfersAvailableBalance(String amount);
+
+  /// Tipo y número enmascarado de una cuenta
+  ///
+  /// In es, this message translates to:
+  /// **'{type} · {masked}'**
+  String transfersAccountSubtitle(String type, String masked);
+
+  /// No description provided for @transfersOwnAccounts.
+  ///
+  /// In es, this message translates to:
+  /// **'Mis cuentas'**
+  String get transfersOwnAccounts;
+
+  /// No description provided for @transfersBeneficiaries.
+  ///
+  /// In es, this message translates to:
+  /// **'Beneficiarios'**
+  String get transfersBeneficiaries;
+
+  /// No description provided for @transfersAddAccount.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar cuenta'**
+  String get transfersAddAccount;
+
+  /// No description provided for @transfersNoDestinations.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay cuentas de destino disponibles.'**
+  String get transfersNoDestinations;
+
+  /// No description provided for @transfersNoSources.
+  ///
+  /// In es, this message translates to:
+  /// **'No tienes cuentas activas en GTQ disponibles para transferir.'**
+  String get transfersNoSources;
+
+  /// No description provided for @transfersBeneficiariesError.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos cargar tus beneficiarios.'**
+  String get transfersBeneficiariesError;
+
+  /// No description provided for @transfersAmountLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Monto (GTQ)'**
+  String get transfersAmountLabel;
+
+  /// No description provided for @transfersAmountInvalid.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresa un monto mayor que cero con máximo dos decimales.'**
+  String get transfersAmountInvalid;
+
+  /// No description provided for @transfersDescriptionLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Descripción'**
+  String get transfersDescriptionLabel;
+
+  /// No description provided for @transfersDescriptionInvalid.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresa una descripción de 1 a 150 caracteres.'**
+  String get transfersDescriptionInvalid;
+
+  /// No description provided for @transfersSubmit.
+  ///
+  /// In es, this message translates to:
+  /// **'Transferir'**
+  String get transfersSubmit;
+
+  /// No description provided for @transfersSubmitting.
+  ///
+  /// In es, this message translates to:
+  /// **'Enviando transferencia'**
+  String get transfersSubmitting;
+
+  /// No description provided for @transfersConfirmTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Confirmar transferencia'**
+  String get transfersConfirmTitle;
+
+  /// No description provided for @transfersConfirmFrom.
+  ///
+  /// In es, this message translates to:
+  /// **'Desde'**
+  String get transfersConfirmFrom;
+
+  /// No description provided for @transfersConfirmTo.
+  ///
+  /// In es, this message translates to:
+  /// **'Hacia'**
+  String get transfersConfirmTo;
+
+  /// No description provided for @transfersConfirmAmount.
+  ///
+  /// In es, this message translates to:
+  /// **'Monto'**
+  String get transfersConfirmAmount;
+
+  /// No description provided for @transfersConfirmDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Descripción'**
+  String get transfersConfirmDescription;
+
+  /// No description provided for @transfersConfirmAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Confirmar'**
+  String get transfersConfirmAction;
+
+  /// No description provided for @transfersCancel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar'**
+  String get transfersCancel;
+
+  /// No description provided for @transfersSuccess.
+  ///
+  /// In es, this message translates to:
+  /// **'Transferencia realizada correctamente.'**
+  String get transfersSuccess;
+
+  /// No description provided for @transfersAddTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar cuenta'**
+  String get transfersAddTitle;
+
+  /// No description provided for @transfersAccountNumberLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Número de cuenta'**
+  String get transfersAccountNumberLabel;
+
+  /// No description provided for @transfersAccountNumberInvalid.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresa un número de cuenta de 10 dígitos.'**
+  String get transfersAccountNumberInvalid;
+
+  /// No description provided for @transfersAddAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar'**
+  String get transfersAddAction;
+
+  /// No description provided for @transfersAddUnauthenticated.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu sesión no es válida. Inicia sesión de nuevo.'**
+  String get transfersAddUnauthenticated;
+
+  /// No description provided for @transfersAddNotFound.
+  ///
+  /// In es, this message translates to:
+  /// **'No encontramos una cuenta disponible con ese número.'**
+  String get transfersAddNotFound;
+
+  /// No description provided for @transfersAddNotPossible.
+  ///
+  /// In es, this message translates to:
+  /// **'No fue posible agregar la cuenta.'**
+  String get transfersAddNotPossible;
+
+  /// No description provided for @transfersAddUnavailable.
+  ///
+  /// In es, this message translates to:
+  /// **'El servicio no está disponible. Inténtalo de nuevo.'**
+  String get transfersAddUnavailable;
+
+  /// No description provided for @transfersAddUnexpected.
+  ///
+  /// In es, this message translates to:
+  /// **'No fue posible agregar la cuenta. Inténtalo de nuevo.'**
+  String get transfersAddUnexpected;
+
+  /// No description provided for @transfersErrorInsufficientFunds.
+  ///
+  /// In es, this message translates to:
+  /// **'Saldo insuficiente para esta transferencia.'**
+  String get transfersErrorInsufficientFunds;
+
+  /// No description provided for @transfersErrorSameAccount.
+  ///
+  /// In es, this message translates to:
+  /// **'El origen y el destino no pueden ser la misma cuenta.'**
+  String get transfersErrorSameAccount;
+
+  /// No description provided for @transfersErrorBeneficiaryRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Agrega esta cuenta como beneficiario antes de transferir.'**
+  String get transfersErrorBeneficiaryRequired;
+
+  /// No description provided for @transfersErrorRequestIdConflict.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta operación requiere revisión y no se puede reintentar. Hasta resolverla no puedes iniciar otra transferencia.'**
+  String get transfersErrorRequestIdConflict;
+
+  /// No description provided for @transfersErrorNotFound.
+  ///
+  /// In es, this message translates to:
+  /// **'No encontramos la cuenta de origen o de destino.'**
+  String get transfersErrorNotFound;
+
+  /// No description provided for @transfersErrorInvalidArgument.
+  ///
+  /// In es, this message translates to:
+  /// **'Los datos de la transferencia no son válidos.'**
+  String get transfersErrorInvalidArgument;
+
+  /// No description provided for @transfersErrorPrecondition.
+  ///
+  /// In es, this message translates to:
+  /// **'No fue posible completar la transferencia.'**
+  String get transfersErrorPrecondition;
+
+  /// No description provided for @transfersErrorUnauthenticated.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu sesión no es válida. Tu operación pendiente se conserva.'**
+  String get transfersErrorUnauthenticated;
+
+  /// No description provided for @transfersErrorUncertain.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos confirmar el resultado de la transferencia. Puedes reintentar la misma operación sin duplicarla.'**
+  String get transfersErrorUncertain;
+
+  /// No description provided for @transfersErrorNotSent.
+  ///
+  /// In es, this message translates to:
+  /// **'No se envió la transferencia porque no se pudo guardar en este dispositivo. Inténtalo de nuevo.'**
+  String get transfersErrorNotSent;
+
+  /// No description provided for @transfersPendingTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Transferencia pendiente'**
+  String get transfersPendingTitle;
+
+  /// Aviso de operación pendiente
+  ///
+  /// In es, this message translates to:
+  /// **'Tienes una transferencia pendiente por {amount}. Reintenta para confirmar su resultado; hasta entonces no puedes iniciar otra.'**
+  String transfersPendingBody(String amount);
+
+  /// No description provided for @transfersPendingLoadError.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos revisar tus operaciones pendientes. Inténtalo de nuevo.'**
+  String get transfersPendingLoadError;
 }
 
 class _AppLocalizationsDelegate

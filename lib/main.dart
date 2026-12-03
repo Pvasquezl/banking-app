@@ -29,6 +29,11 @@ import 'features/notifications/presentation/state/notifications_providers.dart';
 import 'features/transactions/data/data_sources/transactions_data_source.dart';
 import 'features/transactions/data/repositories/transaction_repository_impl.dart';
 import 'features/transactions/presentation/state/transactions_providers.dart';
+import 'features/transfers/data/data_sources/beneficiaries_data_source.dart';
+import 'features/transfers/data/data_sources/transfers_functions_data_source.dart';
+import 'features/transfers/data/repositories/pending_transfer_store_impl.dart';
+import 'features/transfers/data/repositories/transfer_repository_impl.dart';
+import 'features/transfers/presentation/state/transfers_providers.dart';
 import 'features/user_profile/data/data_sources/user_profile_data_source.dart';
 import 'features/user_profile/data/repositories/user_profile_repository_impl.dart';
 import 'features/user_profile/presentation/state/user_profile_providers.dart';
@@ -75,6 +80,13 @@ Future<void> main() async {
             UserProfileDataSource.firebase(),
             Firebase.app().options.storageBucket,
           ),
+        ),
+        ...transfersOverrides(
+          repository: TransferRepositoryImpl(
+            TransfersFunctionsDataSource.firebase(),
+            BeneficiariesDataSource.firebase(),
+          ),
+          store: PendingTransferStoreImpl(SharedPreferencesStringStore()),
         ),
         ...deviceManagementOverrides(
           repository: DeviceRepositoryImpl(

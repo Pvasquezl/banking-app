@@ -270,4 +270,177 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get transactionInternal => 'Between your accounts';
+
+  @override
+  String get transfersTitle => 'Transfer';
+
+  @override
+  String get transfersSourceLabel => 'Source account';
+
+  @override
+  String get transfersDestinationLabel => 'Destination account';
+
+  @override
+  String get transfersSelectSource => 'Select the source account';
+
+  @override
+  String get transfersSelectDestination => 'Select the destination';
+
+  @override
+  String transfersAvailableBalance(String amount) {
+    return 'Available balance: $amount';
+  }
+
+  @override
+  String transfersAccountSubtitle(String type, String masked) {
+    return '$type · $masked';
+  }
+
+  @override
+  String get transfersOwnAccounts => 'My accounts';
+
+  @override
+  String get transfersBeneficiaries => 'Beneficiaries';
+
+  @override
+  String get transfersAddAccount => 'Add account';
+
+  @override
+  String get transfersNoDestinations =>
+      'There are no destination accounts available.';
+
+  @override
+  String get transfersNoSources =>
+      'You have no active GTQ accounts available to transfer from.';
+
+  @override
+  String get transfersBeneficiariesError =>
+      'We could not load your beneficiaries.';
+
+  @override
+  String get transfersAmountLabel => 'Amount (GTQ)';
+
+  @override
+  String get transfersAmountInvalid =>
+      'Enter an amount greater than zero with at most two decimals.';
+
+  @override
+  String get transfersDescriptionLabel => 'Description';
+
+  @override
+  String get transfersDescriptionInvalid =>
+      'Enter a description of 1 to 150 characters.';
+
+  @override
+  String get transfersSubmit => 'Transfer';
+
+  @override
+  String get transfersSubmitting => 'Sending transfer';
+
+  @override
+  String get transfersConfirmTitle => 'Confirm transfer';
+
+  @override
+  String get transfersConfirmFrom => 'From';
+
+  @override
+  String get transfersConfirmTo => 'To';
+
+  @override
+  String get transfersConfirmAmount => 'Amount';
+
+  @override
+  String get transfersConfirmDescription => 'Description';
+
+  @override
+  String get transfersConfirmAction => 'Confirm';
+
+  @override
+  String get transfersCancel => 'Cancel';
+
+  @override
+  String get transfersSuccess => 'Transfer completed successfully.';
+
+  @override
+  String get transfersAddTitle => 'Add account';
+
+  @override
+  String get transfersAccountNumberLabel => 'Account number';
+
+  @override
+  String get transfersAccountNumberInvalid =>
+      'Enter a 10-digit account number.';
+
+  @override
+  String get transfersAddAction => 'Add';
+
+  @override
+  String get transfersAddUnauthenticated =>
+      'Your session is not valid. Sign in again.';
+
+  @override
+  String get transfersAddNotFound =>
+      'We could not find an available account with that number.';
+
+  @override
+  String get transfersAddNotPossible => 'The account could not be added.';
+
+  @override
+  String get transfersAddUnavailable =>
+      'The service is unavailable. Try again.';
+
+  @override
+  String get transfersAddUnexpected =>
+      'The account could not be added. Try again.';
+
+  @override
+  String get transfersErrorInsufficientFunds =>
+      'Insufficient funds for this transfer.';
+
+  @override
+  String get transfersErrorSameAccount =>
+      'The source and destination cannot be the same account.';
+
+  @override
+  String get transfersErrorBeneficiaryRequired =>
+      'Add this account as a beneficiary before transferring.';
+
+  @override
+  String get transfersErrorRequestIdConflict =>
+      'This operation needs review and cannot be retried. You cannot start another transfer until it is resolved.';
+
+  @override
+  String get transfersErrorNotFound =>
+      'We could not find the source or destination account.';
+
+  @override
+  String get transfersErrorInvalidArgument => 'The transfer data is not valid.';
+
+  @override
+  String get transfersErrorPrecondition =>
+      'The transfer could not be completed.';
+
+  @override
+  String get transfersErrorUnauthenticated =>
+      'Your session is not valid. Your pending operation is kept.';
+
+  @override
+  String get transfersErrorUncertain =>
+      'We could not confirm the result of the transfer. You can retry the same operation without duplicating it.';
+
+  @override
+  String get transfersErrorNotSent =>
+      'The transfer was not sent because it could not be saved on this device. Try again.';
+
+  @override
+  String get transfersPendingTitle => 'Pending transfer';
+
+  @override
+  String transfersPendingBody(String amount) {
+    return 'You have a pending transfer for $amount. Retry to confirm its result; you cannot start another until then.';
+  }
+
+  @override
+  String get transfersPendingLoadError =>
+      'We could not check your pending operations. Try again.';
 }
