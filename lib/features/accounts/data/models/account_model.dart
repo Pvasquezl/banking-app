@@ -40,8 +40,14 @@ Account? accountFromDocument(RawDocument doc) {
     isPrimary: data['isPrimary'] == true,
     sortOrder: sortOrder.toInt(),
     card: card,
+    accountNumber: _accountNumber(data['accountNumber']),
   );
 }
+
+final _tenDigits = RegExp(r'^[0-9]{10}$');
+
+String? _accountNumber(Object? value) =>
+    value is String && _tenDigits.hasMatch(value) ? value : null;
 
 CardDetails? _cardFrom(Object? raw) {
   if (raw is! Map) return null;

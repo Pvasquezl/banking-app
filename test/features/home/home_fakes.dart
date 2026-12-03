@@ -164,7 +164,9 @@ Account fakeAccount(
   bool isPrimary = false,
   int sortOrder = 1,
   CardDetails? card,
+  String? accountNumber,
 }) => Account(
+  accountNumber: accountNumber,
   id: id,
   type: type,
   name: name,
@@ -197,7 +199,11 @@ BankTransaction fakeTransaction(
   DateTime? createdAt,
   String? fromAccountId,
   String? toAccountId,
+  TransactionDirection? direction,
+  String? transferId,
 }) => BankTransaction(
+  direction: direction,
+  transferId: transferId,
   id: id,
   type: type,
   status: status,

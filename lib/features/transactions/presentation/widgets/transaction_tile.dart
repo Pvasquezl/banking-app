@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/formatting/money_format.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../domain/entities/bank_transaction.dart';
-import '../../domain/use_cases/resolve_transaction_direction.dart';
 
 /// Un movimiento reciente: icono por tipo, descripción, fecha, estado e importe.
 /// Entrada, salida y movimiento interno se distinguen por signo, color y texto.

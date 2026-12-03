@@ -32,6 +32,8 @@ BankTransaction? transactionFromDocument(RawDocument doc) {
     fromAccountId: _text(data['fromAccountId']),
     toAccountId: _text(data['toAccountId']),
     merchantName: _text(data['merchantName']),
+    transferId: _text(data['transferId']),
+    direction: _enumByName(TransactionDirection.values, data['direction']),
   );
 }
 
