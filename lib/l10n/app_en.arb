@@ -49,6 +49,7 @@
   "notificationsSettingsHelp": "To turn them on, open Android Settings, go to Apps, select this app, open Notifications and allow them.",
   "homeGreeting": "Welcome back,",
   "homeUserFallback": "User",
+  "homeProfileAvatarLabel": "Profile picture of {name}",
   "homeAccountsTitle": "Accounts",
   "homeTransactionsTitle": "Transactions",
   "homeActionSend": "Send",

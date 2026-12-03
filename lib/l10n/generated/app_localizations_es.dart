@@ -178,6 +178,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get homeUserFallback => 'Usuario';
 
   @override
+  String homeProfileAvatarLabel(String name) {
+    return 'Foto de perfil de $name';
+  }
+
+  @override
   String get homeAccountsTitle => 'Cuentas';
 
   @override

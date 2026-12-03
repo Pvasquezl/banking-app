@@ -4,6 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/auth/entities/auth_user.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../login/presentation/state/sign_out_notifier.dart';
+import '../../../user_profile/domain/entities/user_profile.dart';
+import '../../../user_profile/presentation/state/user_profile_providers.dart';
+import '../../../user_profile/presentation/widgets/user_avatar.dart';
 
 /// Nombre visible: perfil de autenticación, luego el correo, luego un texto genérico.
 String displayNameOf(AppLocalizations l10n, AuthUser? user) {
@@ -28,14 +31,14 @@ class HomeHeader extends ConsumerWidget {
     final isLoading = ref.watch(
       signOutNotifierProvider.select((s) => s.isLoading),
     );
+    final profile = switch (ref.watch(currentUserProfileProvider)) {
+      AsyncData(value: ProfileAvailable(:final profile)) => profile,
+      _ => null,
+    };
 
     return Row(
       children: [
-        CircleAvatar(
-          radius: 26,
-          backgroundColor: scheme.primaryContainer,
-          child: Icon(Icons.person, color: scheme.onPrimaryContainer),
-        ),
+        UserAvatar(profile: profile),
         const SizedBox(width: 12),
         Expanded(
           child: Column(
@@ -48,7 +51,7 @@ class HomeHeader extends ConsumerWidget {
                 ),
               ),
               Text(
-                displayNameOf(l10n, user),
+                profile?.fullName ?? displayNameOf(l10n, user),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: theme.textTheme.titleLarge?.copyWith(

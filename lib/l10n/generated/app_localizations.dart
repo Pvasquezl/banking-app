@@ -392,6 +392,12 @@ abstract class AppLocalizations {
   /// **'Usuario'**
   String get homeUserFallback;
 
+  /// Etiqueta de accesibilidad del avatar del usuario
+  ///
+  /// In es, this message translates to:
+  /// **'Foto de perfil de {name}'**
+  String homeProfileAvatarLabel(String name);
+
   /// No description provided for @homeAccountsTitle.
   ///
   /// In es, this message translates to:

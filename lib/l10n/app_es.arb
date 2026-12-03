@@ -52,6 +52,8 @@
   "notificationsSettingsHelp": "Para activarlas, abre Ajustes de Android, entra en Aplicaciones, selecciona esta aplicación, abre Notificaciones y permítelas.",
   "homeGreeting": "Bienvenido de nuevo,",
   "homeUserFallback": "Usuario",
+  "homeProfileAvatarLabel": "Foto de perfil de {name}",
+  "@homeProfileAvatarLabel": {"description": "Etiqueta de accesibilidad del avatar del usuario", "placeholders": {"name": {"type": "String"}}},
   "homeAccountsTitle": "Cuentas",
   "homeTransactionsTitle": "Transacciones",
   "homeActionSend": "Enviar",

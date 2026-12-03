@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/auth/auth_session_provider.dart';
+import '../../../../core/auth/accessible_user_provider.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../accounts/domain/entities/account.dart';
 import '../../../accounts/presentation/state/accounts_providers.dart';
@@ -28,7 +28,7 @@ class HomeView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final state = ref.watch(signOutNotifierProvider);
-    final user = ref.watch(authSessionProvider).value;
+    final user = ref.watch(accessibleUserProvider);
     final uid = user?.uid;
 
     final accounts = uid == null

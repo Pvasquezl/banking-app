@@ -29,6 +29,9 @@ import 'features/notifications/presentation/state/notifications_providers.dart';
 import 'features/transactions/data/data_sources/transactions_data_source.dart';
 import 'features/transactions/data/repositories/transaction_repository_impl.dart';
 import 'features/transactions/presentation/state/transactions_providers.dart';
+import 'features/user_profile/data/data_sources/user_profile_data_source.dart';
+import 'features/user_profile/data/repositories/user_profile_repository_impl.dart';
+import 'features/user_profile/presentation/state/user_profile_providers.dart';
 import 'firebase_options.dart';
 
 class _DevicePermissionGate implements NotificationPermissionGate {
@@ -66,6 +69,12 @@ Future<void> main() async {
         ),
         ...transactionsOverrides(
           TransactionRepositoryImpl(TransactionsDataSource.firebase()),
+        ),
+        ...userProfileOverrides(
+          UserProfileRepositoryImpl(
+            UserProfileDataSource.firebase(),
+            Firebase.app().options.storageBucket,
+          ),
         ),
         ...deviceManagementOverrides(
           repository: DeviceRepositoryImpl(
