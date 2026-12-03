@@ -443,4 +443,125 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get transfersPendingLoadError =>
       'We could not check your pending operations. Try again.';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navAssistant => 'Assistant';
+
+  @override
+  String get navProfile => 'Profile';
+
+  @override
+  String get profileTitle => 'Profile';
+
+  @override
+  String get profileLoadError => 'We could not load your profile.';
+
+  @override
+  String get profileDeviceTitle => 'Device';
+
+  @override
+  String get assistantTitle => 'Financial assistant';
+
+  @override
+  String get assistantNewChat => 'New conversation';
+
+  @override
+  String get assistantNewChatTitle => 'Start a new conversation?';
+
+  @override
+  String get assistantNewChatBody =>
+      'The current conversation will be cleared. If a reply is in progress, it will be ignored.';
+
+  @override
+  String get assistantNewChatConfirm => 'Start';
+
+  @override
+  String get assistantNewChatCancel => 'Cancel';
+
+  @override
+  String get assistantWelcomeTitle => 'Hi, I\'m your financial assistant';
+
+  @override
+  String get assistantWelcomeBody =>
+      'I can help with general financial education. For now I can\'t access your accounts or perform operations.';
+
+  @override
+  String get assistantSuggestionBudget => 'How do I build a monthly budget?';
+
+  @override
+  String get assistantSuggestionSavings => 'What is an emergency fund?';
+
+  @override
+  String get assistantSuggestionInterest => 'How does compound interest work?';
+
+  @override
+  String get assistantSuggestionDebt => 'How can I get out of debt?';
+
+  @override
+  String get assistantInputHint => 'Type your question';
+
+  @override
+  String get assistantSend => 'Send message';
+
+  @override
+  String assistantCharacterCount(int count, int max) {
+    return '$count/$max';
+  }
+
+  @override
+  String get assistantThinking => 'The assistant is typing';
+
+  @override
+  String get assistantDisclaimer =>
+      'AI can make mistakes. Verify important information.';
+
+  @override
+  String get assistantYou => 'You';
+
+  @override
+  String get assistantName => 'Assistant';
+
+  @override
+  String get assistantNotSent => 'Not sent';
+
+  @override
+  String get assistantRetry => 'Retry';
+
+  @override
+  String get assistantDiscard => 'Discard message';
+
+  @override
+  String get assistantErrorUnauthenticated =>
+      'Your session is not valid. Sign in again.';
+
+  @override
+  String get assistantErrorInvalidArgument =>
+      'We could not process your message. Discard it and try another one.';
+
+  @override
+  String get assistantErrorResourceExhausted =>
+      'There are too many requests right now. Try again later.';
+
+  @override
+  String get assistantErrorUnavailable =>
+      'The assistant is not available right now. Try again.';
+
+  @override
+  String get assistantErrorDeadlineExceeded =>
+      'The assistant took too long to respond. Try again.';
+
+  @override
+  String get assistantErrorInternal =>
+      'An unexpected error occurred. Try again.';
+
+  @override
+  String get assistantErrorNetwork =>
+      'We could not reach the server. Check your connection and try again.';
+
+  @override
+  String get assistantErrorInvalidResponse =>
+      'We received an invalid response. Try again.';
 }

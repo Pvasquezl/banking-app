@@ -450,4 +450,126 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get transfersPendingLoadError =>
       'No pudimos revisar tus operaciones pendientes. Inténtalo de nuevo.';
+
+  @override
+  String get navHome => 'Inicio';
+
+  @override
+  String get navAssistant => 'Asistente';
+
+  @override
+  String get navProfile => 'Perfil';
+
+  @override
+  String get profileTitle => 'Perfil';
+
+  @override
+  String get profileLoadError => 'No pudimos cargar tu perfil.';
+
+  @override
+  String get profileDeviceTitle => 'Dispositivo';
+
+  @override
+  String get assistantTitle => 'Asistente financiero';
+
+  @override
+  String get assistantNewChat => 'Nueva conversación';
+
+  @override
+  String get assistantNewChatTitle => '¿Iniciar una nueva conversación?';
+
+  @override
+  String get assistantNewChatBody =>
+      'Se borrará la conversación actual. Si hay una respuesta en curso, se ignorará.';
+
+  @override
+  String get assistantNewChatConfirm => 'Iniciar';
+
+  @override
+  String get assistantNewChatCancel => 'Cancelar';
+
+  @override
+  String get assistantWelcomeTitle => 'Hola, soy tu asistente financiero';
+
+  @override
+  String get assistantWelcomeBody =>
+      'Puedo ayudarte con educación financiera general. Por ahora no tengo acceso a tus cuentas ni puedo realizar operaciones.';
+
+  @override
+  String get assistantSuggestionBudget => '¿Cómo armo un presupuesto mensual?';
+
+  @override
+  String get assistantSuggestionSavings => '¿Qué es un fondo de emergencia?';
+
+  @override
+  String get assistantSuggestionInterest =>
+      '¿Cómo funciona el interés compuesto?';
+
+  @override
+  String get assistantSuggestionDebt => '¿Cómo puedo salir de deudas?';
+
+  @override
+  String get assistantInputHint => 'Escribe tu pregunta';
+
+  @override
+  String get assistantSend => 'Enviar mensaje';
+
+  @override
+  String assistantCharacterCount(int count, int max) {
+    return '$count/$max';
+  }
+
+  @override
+  String get assistantThinking => 'El asistente está escribiendo';
+
+  @override
+  String get assistantDisclaimer =>
+      'La IA puede cometer errores. Verifica la información importante.';
+
+  @override
+  String get assistantYou => 'Tú';
+
+  @override
+  String get assistantName => 'Asistente';
+
+  @override
+  String get assistantNotSent => 'No enviado';
+
+  @override
+  String get assistantRetry => 'Reintentar';
+
+  @override
+  String get assistantDiscard => 'Descartar mensaje';
+
+  @override
+  String get assistantErrorUnauthenticated =>
+      'Tu sesión no es válida. Inicia sesión de nuevo.';
+
+  @override
+  String get assistantErrorInvalidArgument =>
+      'No fue posible procesar tu mensaje. Descártalo e inténtalo con otro.';
+
+  @override
+  String get assistantErrorResourceExhausted =>
+      'Hay demasiadas solicitudes en este momento. Inténtalo de nuevo más tarde.';
+
+  @override
+  String get assistantErrorUnavailable =>
+      'El asistente no está disponible en este momento. Inténtalo de nuevo.';
+
+  @override
+  String get assistantErrorDeadlineExceeded =>
+      'El asistente tardó demasiado en responder. Inténtalo de nuevo.';
+
+  @override
+  String get assistantErrorInternal =>
+      'Ocurrió un error inesperado. Inténtalo de nuevo.';
+
+  @override
+  String get assistantErrorNetwork =>
+      'No fue posible comunicarse con el servidor. Revisa tu conexión e inténtalo de nuevo.';
+
+  @override
+  String get assistantErrorInvalidResponse =>
+      'Recibimos una respuesta no válida. Inténtalo de nuevo.';
 }
