@@ -103,8 +103,8 @@ void main() {
         tester,
         FakeAuthRepository(initialUser: const AuthUser(uid: 'u')),
       );
-      expect(find.text('Pantalla principal'), findsOneWidget);
-      expect(find.text('Cerrar sesión'), findsOneWidget);
+      expect(find.text('Bienvenido de nuevo,'), findsOneWidget);
+      expect(find.byTooltip('Cerrar sesión'), findsOneWidget);
     });
 
     testWidgets('inglés', (tester) async {
@@ -113,8 +113,8 @@ void main() {
         FakeAuthRepository(initialUser: const AuthUser(uid: 'u')),
         locale: _en,
       );
-      expect(find.text('Home'), findsOneWidget);
-      expect(find.text('Sign out'), findsOneWidget);
+      expect(find.text('Welcome back,'), findsOneWidget);
+      expect(find.byTooltip('Sign out'), findsOneWidget);
     });
   });
 }

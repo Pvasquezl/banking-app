@@ -12,7 +12,7 @@ void main() {
   testWidgets('CA-07: sin sesión muestra Login', (tester) async {
     await pumpApp(tester, FakeAuthRepository());
     expect(find.text('Bienvenido'), findsOneWidget);
-    expect(find.text('Pantalla principal'), findsNothing);
+    expect(find.text('Bienvenido de nuevo,'), findsNothing);
   });
 
   testWidgets('CA-06: con sesión existente va a Home sin pedir credenciales', (
@@ -22,7 +22,7 @@ void main() {
       tester,
       FakeAuthRepository(initialUser: const AuthUser(uid: 'u')),
     );
-    expect(find.text('Pantalla principal'), findsOneWidget);
+    expect(find.text('Bienvenido de nuevo,'), findsOneWidget);
     expect(find.text('Iniciar sesión'), findsNothing);
   });
 
@@ -53,7 +53,7 @@ void main() {
     await fillAndSubmit(tester, email: 'a@b.com', password: '123456');
     await tester.pumpAndSettle();
     expect(repo.signInCalls, 1);
-    expect(find.text('Pantalla principal'), findsOneWidget);
+    expect(find.text('Bienvenido de nuevo,'), findsOneWidget);
   });
 
   testWidgets('CA-02: credenciales incorrectas permanecen en Login', (
@@ -85,7 +85,7 @@ void main() {
     repo.failure = null;
     await tester.tap(find.text('Iniciar sesión'));
     await tester.pumpAndSettle();
-    expect(find.text('Pantalla principal'), findsOneWidget);
+    expect(find.text('Bienvenido de nuevo,'), findsOneWidget);
   });
 
   testWidgets('CA-05: muestra carga, deshabilita el botón y evita duplicados', (

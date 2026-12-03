@@ -14,14 +14,14 @@ void main() {
   testWidgets('CA-09: cerrar sesión redirige a Login', (tester) async {
     final repo = FakeAuthRepository(initialUser: _user);
     await pumpApp(tester, repo);
-    expect(find.text('Pantalla principal'), findsOneWidget);
+    expect(find.text('Bienvenido de nuevo,'), findsOneWidget);
 
-    await tester.tap(find.text('Cerrar sesión'));
+    await tester.tap(find.byTooltip('Cerrar sesión'));
     await tester.pumpAndSettle();
 
     expect(repo.signOutCalls, 1);
     expect(find.text('Bienvenido'), findsOneWidget);
-    expect(find.text('Pantalla principal'), findsNothing);
+    expect(find.text('Bienvenido de nuevo,'), findsNothing);
   });
 
   testWidgets('tras cerrar sesión una nueva apertura inicia en Login', (
@@ -29,7 +29,7 @@ void main() {
   ) async {
     final repo = FakeAuthRepository(initialUser: _user);
     await pumpApp(tester, repo);
-    await tester.tap(find.text('Cerrar sesión'));
+    await tester.tap(find.byTooltip('Cerrar sesión'));
     await tester.pumpAndSettle();
 
     // Reabrir la app: el repositorio conserva el estado "sin sesión".
@@ -44,7 +44,7 @@ void main() {
       FakeAuthRepository(initialUser: _user),
       locale: const Locale('en'),
     );
-    expect(find.text('Sign out'), findsOneWidget);
+    expect(find.byTooltip('Sign out'), findsOneWidget);
   });
 
   testWidgets('muestra carga, deshabilita y evita duplicados', (tester) async {
@@ -52,15 +52,15 @@ void main() {
     final repo = FakeAuthRepository(initialUser: _user, signOutDelay: gate);
     await pumpApp(tester, repo);
 
-    await tester.tap(find.byType(FilledButton));
+    await tester.tap(find.byTooltip('Cerrar sesión'));
     await tester.pump();
 
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
     expect(
-      tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
+      tester.widget<IconButton>(find.byType(IconButton)).onPressed,
       isNull,
     );
-    await tester.tap(find.byType(FilledButton), warnIfMissed: false);
+    await tester.tap(find.byType(IconButton), warnIfMissed: false);
     await tester.pump();
     expect(repo.signOutCalls, 1);
 
@@ -79,17 +79,17 @@ void main() {
     );
     await pumpApp(tester, repo, locale: const Locale('en'));
 
-    await tester.tap(find.text('Sign out'));
+    await tester.tap(find.byTooltip('Sign out'));
     await tester.pumpAndSettle();
     expect(find.text('Could not sign out. Please try again.'), findsOneWidget);
-    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('Welcome back,'), findsOneWidget);
     expect(
-      tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
+      tester.widget<IconButton>(find.byType(IconButton)).onPressed,
       isNotNull,
     );
 
     repo.signOutFailure = null;
-    await tester.tap(find.text('Sign out'));
+    await tester.tap(find.byTooltip('Sign out'));
     await tester.pumpAndSettle();
     expect(repo.signOutCalls, 2);
     expect(find.text('Welcome'), findsOneWidget);
@@ -101,7 +101,7 @@ void main() {
       signOutFailure: const NetworkFailure(),
     );
     await pumpApp(tester, repo);
-    await tester.tap(find.text('Cerrar sesión'));
+    await tester.tap(find.byTooltip('Cerrar sesión'));
     await tester.pumpAndSettle();
     expect(
       find.text('No fue posible cerrar la sesión. Inténtalo de nuevo.'),

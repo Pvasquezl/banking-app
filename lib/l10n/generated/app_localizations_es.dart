@@ -170,4 +170,110 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get notificationsSettingsHelp =>
       'Para activarlas, abre Ajustes de Android, entra en Aplicaciones, selecciona esta aplicación, abre Notificaciones y permítelas.';
+
+  @override
+  String get homeGreeting => 'Bienvenido de nuevo,';
+
+  @override
+  String get homeUserFallback => 'Usuario';
+
+  @override
+  String homeProfileAvatarLabel(String name) {
+    return 'Foto de perfil de $name';
+  }
+
+  @override
+  String get homeAccountsTitle => 'Cuentas';
+
+  @override
+  String get homeTransactionsTitle => 'Transacciones';
+
+  @override
+  String get homeActionSend => 'Enviar';
+
+  @override
+  String get homeActionReceive => 'Recibir';
+
+  @override
+  String get homeActionMovements => 'Movimientos';
+
+  @override
+  String get homeRetry => 'Reintentar';
+
+  @override
+  String get homeOfflineData =>
+      'Mostrando datos guardados en el dispositivo; pueden no estar actualizados.';
+
+  @override
+  String get homeAccountsEmptyTitle => 'Aún no tienes cuentas activas';
+
+  @override
+  String get homeAccountsEmptyBody =>
+      'Cuando tengas una cuenta activa aparecerá aquí.';
+
+  @override
+  String get homeAccountsError => 'No pudimos cargar tus cuentas.';
+
+  @override
+  String get homeTransactionsEmpty => 'Aún no hay transacciones recientes.';
+
+  @override
+  String get homeTransactionsError => 'No pudimos cargar tus transacciones.';
+
+  @override
+  String homeCarouselPosition(int current, int total) {
+    return 'Elemento $current de $total';
+  }
+
+  @override
+  String get accountTypeCard => 'Tarjeta';
+
+  @override
+  String get accountTypeSavings => 'Ahorro';
+
+  @override
+  String get accountTypeMonetary => 'Monetaria';
+
+  @override
+  String get accountStatusActive => 'Activa';
+
+  @override
+  String get accountStatusInactive => 'Inactiva';
+
+  @override
+  String get accountStatusBlocked => 'Bloqueada';
+
+  @override
+  String get cardHolderLabel => 'Titular';
+
+  @override
+  String get cardExpiryLabel => 'Vence';
+
+  @override
+  String cardLast4(String last4) {
+    return '•••• $last4';
+  }
+
+  @override
+  String cardSemantics(String brand, String last4, String balance) {
+    return 'Tarjeta $brand terminada en $last4, $balance';
+  }
+
+  @override
+  String get transactionStatusPending => 'Pendiente';
+
+  @override
+  String get transactionStatusFailed => 'Fallida';
+
+  @override
+  String get transactionStatusReversed => 'Revertida';
+
+  @override
+  String get transactionIncoming => 'Ingreso';
+
+  @override
+  String get transactionOutgoing => 'Egreso';
+
+  @override
+  String get transactionInternal => 'Entre tus cuentas';
 }

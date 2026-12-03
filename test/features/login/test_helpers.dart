@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../device_management/device_harness.dart';
+import '../home/home_fakes.dart';
 import '../notifications/fakes.dart';
 import 'fake_auth_repository.dart';
 
@@ -19,6 +20,7 @@ Future<void> pumpApp(
   DeviceHarness? device,
   NotificationsHarness? notifications,
   bool settle = true,
+  HomeDataHarness? home,
   List<Override> extraOverrides = const [],
 }) async {
   tester.platformDispatcher.localesTestValue = [locale];
@@ -29,6 +31,7 @@ Future<void> pumpApp(
         ...authProviderOverrides(repo),
         ...(device ?? DeviceHarness(supported: false)).overrides,
         ...(notifications ?? NotificationsHarness()).overrides,
+        ...(home ?? HomeDataHarness()).overrides,
         ...extraOverrides,
       ],
       child: const BankingApp(),

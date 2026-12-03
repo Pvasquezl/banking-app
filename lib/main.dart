@@ -5,6 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
 
 import 'app.dart';
+import 'features/accounts/data/data_sources/accounts_data_source.dart';
+import 'features/accounts/data/repositories/account_repository_impl.dart';
+import 'features/accounts/presentation/state/accounts_providers.dart';
 import 'features/device_management/data/data_sources/device_functions_data_source.dart';
 import 'features/device_management/data/data_sources/string_key_value_store.dart';
 import 'features/device_management/data/repositories/device_local_store_impl.dart';
@@ -23,6 +26,12 @@ import 'features/notifications/data/repositories/fcm_foreground_message_source.d
 import 'features/notifications/data/repositories/local_notification_presenter.dart';
 import 'features/notifications/domain/repositories/notification_permission_gate.dart';
 import 'features/notifications/presentation/state/notifications_providers.dart';
+import 'features/transactions/data/data_sources/transactions_data_source.dart';
+import 'features/transactions/data/repositories/transaction_repository_impl.dart';
+import 'features/transactions/presentation/state/transactions_providers.dart';
+import 'features/user_profile/data/data_sources/user_profile_data_source.dart';
+import 'features/user_profile/data/repositories/user_profile_repository_impl.dart';
+import 'features/user_profile/presentation/state/user_profile_providers.dart';
 import 'firebase_options.dart';
 
 class _DevicePermissionGate implements NotificationPermissionGate {
@@ -54,6 +63,18 @@ Future<void> main() async {
       overrides: [
         ...authProviderOverrides(
           AuthRepositoryImpl(FirebaseAuthDataSource(FirebaseAuth.instance)),
+        ),
+        ...accountsOverrides(
+          AccountRepositoryImpl(AccountsDataSource.firebase()),
+        ),
+        ...transactionsOverrides(
+          TransactionRepositoryImpl(TransactionsDataSource.firebase()),
+        ),
+        ...userProfileOverrides(
+          UserProfileRepositoryImpl(
+            UserProfileDataSource.firebase(),
+            Firebase.app().options.storageBucket,
+          ),
         ),
         ...deviceManagementOverrides(
           repository: DeviceRepositoryImpl(

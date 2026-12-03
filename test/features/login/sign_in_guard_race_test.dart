@@ -8,7 +8,7 @@ import '../device_management/device_harness.dart';
 import 'fake_auth_repository.dart';
 import 'test_helpers.dart';
 
-const _home = 'Cerrar sesión';
+const _home = 'Bienvenido de nuevo,';
 const _blocked =
     'Este dispositivo tiene una desasociación pendiente de otra cuenta. '
     'Inicia sesión con esa cuenta para completarla.';
