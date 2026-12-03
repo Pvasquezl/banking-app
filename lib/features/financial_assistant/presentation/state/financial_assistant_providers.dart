@@ -134,7 +134,7 @@ class FinancialAssistantNotifier extends Notifier<ChatState> {
     if (!_isCurrent(uid, generation)) return;
 
     switch (result) {
-      case AssistantReply(:final text):
+      case AssistantReply(:final text, :final component):
         _failedRequest = null;
         state = ChatState(
           generation: generation,
@@ -144,6 +144,7 @@ class FinancialAssistantNotifier extends Notifier<ChatState> {
               id: _nextMessageId++,
               role: ChatRole.assistant,
               text: text,
+              component: component,
             ),
           ],
         );

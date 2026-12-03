@@ -1,4 +1,6 @@
 import 'package:banking_app/core/auth/accessible_user_provider.dart';
+import 'package:banking_app/features/financial_assistant/domain/entities/assistant_account.dart';
+import 'package:banking_app/features/financial_assistant/domain/entities/assistant_component.dart';
 import 'package:banking_app/features/financial_assistant/domain/entities/assistant_failure.dart';
 import 'package:banking_app/features/financial_assistant/domain/entities/assistant_request.dart';
 import 'package:banking_app/features/financial_assistant/domain/entities/assistant_result.dart';
@@ -239,6 +241,90 @@ void main() {
     repo.complete(8, reply);
     await f;
     expect(state().messages, hasLength(18));
+  });
+
+  group('componentes financieros', () {
+    final component = AccountListComponent(
+      accounts: const [
+        AssistantAccount(
+          name: 'Cuenta',
+          type: AssistantAccountType.monetary,
+          maskedNumber: '****1234',
+          currency: AssistantCurrency.gtq,
+          balanceCents: 10050,
+          isPrimary: true,
+        ),
+      ],
+    );
+
+    test('solo el mensaje exitoso del asistente lleva el componente', () async {
+      final f = notifier().send('mis cuentas', _es);
+      expect(state().messages.single.component, isNull);
+      repo.complete(0, AssistantReply('Aquí', component: component));
+      await f;
+      final messages = state().messages as List<ChatMessage>;
+      expect(messages.first.role, ChatRole.user);
+      expect(messages.first.component, isNull);
+      expect(messages.last.component, same(component));
+    });
+
+    test(
+      'un error no incorpora componentes y el reintento no duplica',
+      () async {
+        final f = notifier().send('mis cuentas', _es);
+        repo.complete(0, unavailable);
+        await f;
+        expect(
+          (state().messages as List<ChatMessage>).every(
+            (m) => m.component == null,
+          ),
+          isTrue,
+        );
+        final r = notifier().retry();
+        repo.complete(1, AssistantReply('Aquí', component: component));
+        await r;
+        final messages = state().messages as List<ChatMessage>;
+        expect(messages, hasLength(2));
+        expect(messages.where((m) => m.component != null), hasLength(1));
+      },
+    );
+
+    test('el componente no forma parte del historial enviado', () async {
+      final f1 = notifier().send('mis cuentas', _es);
+      repo.complete(0, AssistantReply('Aquí', component: component));
+      await f1;
+      final f2 = notifier().send('gracias', _es);
+      final history = repo.requests[1].history;
+      expect(history.map((e) => e.text), ['mis cuentas', 'Aquí']);
+      repo.complete(1, reply);
+      await f2;
+    });
+
+    test('componente tardío tras perder el acceso se descarta', () async {
+      final f = notifier().send('mis cuentas', _es);
+      container.read(_uidProvider.notifier).set(null);
+      repo.complete(0, AssistantReply('Aquí', component: component));
+      await f;
+      expect(state().messages, isEmpty);
+      container.read(_uidProvider.notifier).set('u1');
+      expect(state().messages, isEmpty);
+    });
+
+    test('componente tardío tras nueva conversación se descarta', () async {
+      final f = notifier().send('mis cuentas', _es);
+      notifier().newConversation();
+      repo.complete(0, AssistantReply('Aquí', component: component));
+      await f;
+      expect(state().messages, isEmpty);
+    });
+
+    test('el componente se limpia al cambiar de usuario', () async {
+      final f = notifier().send('mis cuentas', _es);
+      repo.complete(0, AssistantReply('Aquí', component: component));
+      await f;
+      container.read(_uidProvider.notifier).set('u2');
+      expect(state().messages, isEmpty);
+    });
   });
 }
 

@@ -2,7 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../l10n/generated/app_localizations.dart';
 
-/// Estado inicial: presentación y sugerencias de educación financiera general.
+/// Estado inicial: presentación y sugerencias de consulta de cuentas y
+/// educación financiera.
 class ChatWelcome extends StatelessWidget {
   const ChatWelcome({required this.onSuggestion, super.key});
 
@@ -15,10 +16,10 @@ class ChatWelcome extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final suggestions = [
-      l10n.assistantSuggestionBudget,
-      l10n.assistantSuggestionSavings,
-      l10n.assistantSuggestionInterest,
-      l10n.assistantSuggestionDebt,
+      l10n.assistantSuggestionBalance,
+      l10n.assistantSuggestionAccounts,
+      l10n.assistantSuggestionSavedAmount,
+      l10n.assistantSuggestionSaveMore,
     ];
 
     return Center(

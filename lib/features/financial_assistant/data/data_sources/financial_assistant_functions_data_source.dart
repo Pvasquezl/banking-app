@@ -33,7 +33,7 @@ class FinancialAssistantFunctionsDataSource {
   }
 
   static const callableName = 'financialAssistant';
-  static const clientTimeout = Duration(seconds: 40);
+  static const clientTimeout = Duration(seconds: 60);
 
   final AssistantCallableInvoker _invoke;
 

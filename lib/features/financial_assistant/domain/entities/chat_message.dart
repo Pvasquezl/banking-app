@@ -1,3 +1,5 @@
+import 'assistant_component.dart';
+
 /// Autor de un mensaje de la conversación.
 enum ChatRole { user, assistant }
 
@@ -20,7 +22,11 @@ class ChatMessage {
     required this.role,
     required this.text,
     this.status = ChatMessageStatus.sent,
-  });
+    this.component,
+  }) : assert(
+         component == null || role == ChatRole.assistant,
+         'Solo el asistente puede llevar un componente',
+       );
 
   /// Identificador local, único dentro del proceso; no se envía al backend.
   final int id;
@@ -28,6 +34,15 @@ class ChatMessage {
   final String text;
   final ChatMessageStatus status;
 
-  ChatMessage withStatus(ChatMessageStatus status) =>
-      ChatMessage(id: id, role: role, text: text, status: status);
+  /// Componente financiero del mensaje exitoso del asistente; solo en memoria
+  /// y nunca parte del contexto enviado al backend.
+  final AssistantComponent? component;
+
+  ChatMessage withStatus(ChatMessageStatus status) => ChatMessage(
+    id: id,
+    role: role,
+    text: text,
+    status: status,
+    component: component,
+  );
 }

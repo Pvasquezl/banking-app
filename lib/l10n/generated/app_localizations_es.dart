@@ -493,20 +493,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get assistantWelcomeBody =>
-      'Puedo ayudarte con educación financiera general. Por ahora no tengo acceso a tus cuentas ni puedo realizar operaciones.';
+      'Puedo consultar tus cuentas y saldos, y ayudarte a aprender sobre educación financiera. No puedo realizar operaciones.';
 
   @override
-  String get assistantSuggestionBudget => '¿Cómo armo un presupuesto mensual?';
+  String get assistantSuggestionBalance => '¿Cuánto dinero tengo?';
 
   @override
-  String get assistantSuggestionSavings => '¿Qué es un fondo de emergencia?';
+  String get assistantSuggestionAccounts => 'Muéstrame mis cuentas activas.';
 
   @override
-  String get assistantSuggestionInterest =>
-      '¿Cómo funciona el interés compuesto?';
+  String get assistantSuggestionSavedAmount => '¿Cuánto tengo ahorrado?';
 
   @override
-  String get assistantSuggestionDebt => '¿Cómo puedo salir de deudas?';
+  String get assistantSuggestionSaveMore => '¿Cómo puedo ahorrar más?';
 
   @override
   String get assistantInputHint => 'Escribe tu pregunta';
@@ -572,4 +571,34 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get assistantErrorInvalidResponse =>
       'Recibimos una respuesta no válida. Inténtalo de nuevo.';
+
+  @override
+  String get assistantSummaryTitle => 'Resumen de las cuentas consultadas';
+
+  @override
+  String get assistantSummaryTotalsTitle => 'Total por moneda';
+
+  @override
+  String get assistantSummaryAccountsTitle => 'Cuentas incluidas';
+
+  @override
+  String get assistantSummaryNote =>
+      'Información consultada al momento de responder.';
+
+  @override
+  String get assistantSummaryEmpty =>
+      'No hay cuentas que coincidan con la consulta.';
+
+  @override
+  String get assistantAccountListTitle => 'Cuentas consultadas';
+
+  @override
+  String get assistantAccountListEmpty =>
+      'No hay cuentas que coincidan con la consulta.';
+
+  @override
+  String get assistantPrimaryAccount => 'Cuenta principal';
+
+  @override
+  String get assistantAccountBalance => 'Saldo';
 }

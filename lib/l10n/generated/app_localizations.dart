@@ -947,32 +947,32 @@ abstract class AppLocalizations {
   /// No description provided for @assistantWelcomeBody.
   ///
   /// In es, this message translates to:
-  /// **'Puedo ayudarte con educación financiera general. Por ahora no tengo acceso a tus cuentas ni puedo realizar operaciones.'**
+  /// **'Puedo consultar tus cuentas y saldos, y ayudarte a aprender sobre educación financiera. No puedo realizar operaciones.'**
   String get assistantWelcomeBody;
 
-  /// No description provided for @assistantSuggestionBudget.
+  /// No description provided for @assistantSuggestionBalance.
   ///
   /// In es, this message translates to:
-  /// **'¿Cómo armo un presupuesto mensual?'**
-  String get assistantSuggestionBudget;
+  /// **'¿Cuánto dinero tengo?'**
+  String get assistantSuggestionBalance;
 
-  /// No description provided for @assistantSuggestionSavings.
+  /// No description provided for @assistantSuggestionAccounts.
   ///
   /// In es, this message translates to:
-  /// **'¿Qué es un fondo de emergencia?'**
-  String get assistantSuggestionSavings;
+  /// **'Muéstrame mis cuentas activas.'**
+  String get assistantSuggestionAccounts;
 
-  /// No description provided for @assistantSuggestionInterest.
+  /// No description provided for @assistantSuggestionSavedAmount.
   ///
   /// In es, this message translates to:
-  /// **'¿Cómo funciona el interés compuesto?'**
-  String get assistantSuggestionInterest;
+  /// **'¿Cuánto tengo ahorrado?'**
+  String get assistantSuggestionSavedAmount;
 
-  /// No description provided for @assistantSuggestionDebt.
+  /// No description provided for @assistantSuggestionSaveMore.
   ///
   /// In es, this message translates to:
-  /// **'¿Cómo puedo salir de deudas?'**
-  String get assistantSuggestionDebt;
+  /// **'¿Cómo puedo ahorrar más?'**
+  String get assistantSuggestionSaveMore;
 
   /// No description provided for @assistantInputHint.
   ///
@@ -1081,6 +1081,60 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Recibimos una respuesta no válida. Inténtalo de nuevo.'**
   String get assistantErrorInvalidResponse;
+
+  /// No description provided for @assistantSummaryTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Resumen de las cuentas consultadas'**
+  String get assistantSummaryTitle;
+
+  /// No description provided for @assistantSummaryTotalsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Total por moneda'**
+  String get assistantSummaryTotalsTitle;
+
+  /// No description provided for @assistantSummaryAccountsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuentas incluidas'**
+  String get assistantSummaryAccountsTitle;
+
+  /// No description provided for @assistantSummaryNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Información consultada al momento de responder.'**
+  String get assistantSummaryNote;
+
+  /// No description provided for @assistantSummaryEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay cuentas que coincidan con la consulta.'**
+  String get assistantSummaryEmpty;
+
+  /// No description provided for @assistantAccountListTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuentas consultadas'**
+  String get assistantAccountListTitle;
+
+  /// No description provided for @assistantAccountListEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay cuentas que coincidan con la consulta.'**
+  String get assistantAccountListEmpty;
+
+  /// No description provided for @assistantPrimaryAccount.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuenta principal'**
+  String get assistantPrimaryAccount;
+
+  /// No description provided for @assistantAccountBalance.
+  ///
+  /// In es, this message translates to:
+  /// **'Saldo'**
+  String get assistantAccountBalance;
 }
 
 class _AppLocalizationsDelegate

@@ -486,19 +486,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get assistantWelcomeBody =>
-      'I can help with general financial education. For now I can\'t access your accounts or perform operations.';
+      'I can look up your accounts and balances, and help you learn about financial education. I can\'t perform operations.';
 
   @override
-  String get assistantSuggestionBudget => 'How do I build a monthly budget?';
+  String get assistantSuggestionBalance => 'How much money do I have?';
 
   @override
-  String get assistantSuggestionSavings => 'What is an emergency fund?';
+  String get assistantSuggestionAccounts => 'Show me my active accounts.';
 
   @override
-  String get assistantSuggestionInterest => 'How does compound interest work?';
+  String get assistantSuggestionSavedAmount => 'How much do I have in savings?';
 
   @override
-  String get assistantSuggestionDebt => 'How can I get out of debt?';
+  String get assistantSuggestionSaveMore => 'How can I save more money?';
 
   @override
   String get assistantInputHint => 'Type your question';
@@ -564,4 +564,32 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get assistantErrorInvalidResponse =>
       'We received an invalid response. Try again.';
+
+  @override
+  String get assistantSummaryTitle => 'Summary of the accounts consulted';
+
+  @override
+  String get assistantSummaryTotalsTitle => 'Total by currency';
+
+  @override
+  String get assistantSummaryAccountsTitle => 'Included accounts';
+
+  @override
+  String get assistantSummaryNote =>
+      'Information consulted at the time of the reply.';
+
+  @override
+  String get assistantSummaryEmpty => 'No accounts match the query.';
+
+  @override
+  String get assistantAccountListTitle => 'Accounts consulted';
+
+  @override
+  String get assistantAccountListEmpty => 'No accounts match the query.';
+
+  @override
+  String get assistantPrimaryAccount => 'Primary account';
+
+  @override
+  String get assistantAccountBalance => 'Balance';
 }

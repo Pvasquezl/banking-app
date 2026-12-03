@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:banking_app/core/auth/entities/auth_user.dart';
+import 'package:banking_app/features/financial_assistant/domain/entities/assistant_account.dart';
+import 'package:banking_app/features/financial_assistant/domain/entities/assistant_component.dart';
 import 'package:banking_app/features/financial_assistant/domain/entities/assistant_failure.dart';
 import 'package:banking_app/features/financial_assistant/domain/entities/assistant_result.dart';
 import 'package:banking_app/features/financial_assistant/presentation/state/financial_assistant_providers.dart';
@@ -68,7 +70,12 @@ void main() {
     await _tab(tester, 'Asistente');
     expect(find.text('Asistente financiero'), findsOneWidget);
     expect(find.text('Hola, soy tu asistente financiero'), findsOneWidget);
-    expect(find.text('¿Cómo armo un presupuesto mensual?'), findsOneWidget);
+    expect(find.text('¿Cuánto dinero tengo?'), findsOneWidget);
+    expect(find.text('Muéstrame mis cuentas activas.'), findsOneWidget);
+    expect(find.text('¿Cuánto tengo ahorrado?'), findsOneWidget);
+    expect(find.text('¿Cómo puedo ahorrar más?'), findsOneWidget);
+    expect(find.byType(ActionChip), findsNWidgets(4));
+    expect(find.text('¿Cómo armo un presupuesto mensual?'), findsNothing);
     expect(
       find.text(
         'La IA puede cometer errores. Verifica la información importante.',
@@ -82,6 +89,10 @@ void main() {
     await _tab(tester, 'Assistant');
     expect(find.text('Financial assistant'), findsOneWidget);
     expect(find.text("Hi, I'm your financial assistant"), findsOneWidget);
+    expect(find.text('How much money do I have?'), findsOneWidget);
+    expect(find.text('Show me my active accounts.'), findsOneWidget);
+    expect(find.text('How much do I have in savings?'), findsOneWidget);
+    expect(find.text('How can I save more money?'), findsOneWidget);
     expect(find.text('Type your question'), findsOneWidget);
   });
 
@@ -130,6 +141,40 @@ void main() {
     await _tab(tester, 'Asistente');
     expect(find.text('hola'), findsOneWidget);
     expect(find.text('respuesta'), findsOneWidget);
+  });
+
+  testWidgets('el componente financiero se conserva al cambiar de pestaña', (
+    tester,
+  ) async {
+    final repo = await _open(tester);
+    await _tab(tester, 'Asistente');
+    await _type(tester, '¿Cuánto dinero tengo?');
+    await _send(tester);
+    repo.complete(
+      0,
+      AssistantReply(
+        'Estas son tus cuentas.',
+        component: AccountListComponent(
+          accounts: const [
+            AssistantAccount(
+              name: 'Mi cuenta',
+              type: AssistantAccountType.savings,
+              maskedNumber: '****4321',
+              currency: AssistantCurrency.usd,
+              balanceCents: 2500,
+              isPrimary: false,
+            ),
+          ],
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Saldo: USD 25,00'), findsOneWidget);
+
+    await _tab(tester, 'Perfil');
+    await _tab(tester, 'Asistente');
+    expect(find.text('Mi cuenta'), findsOneWidget);
+    expect(find.text('Saldo: USD 25,00'), findsOneWidget);
   });
 
   testWidgets('error recuperable: reintentar sin duplicar burbujas', (

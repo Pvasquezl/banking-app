@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../domain/entities/chat_message.dart';
+import 'assistant_component_view.dart';
 
 /// Burbuja de un mensaje; el texto es plano y seleccionable, nunca se interpreta.
 class MessageBubble extends StatelessWidget {
@@ -39,6 +40,13 @@ class MessageBubble extends StatelessWidget {
             style: Theme.of(context).textTheme.bodyLarge
                 ?.copyWith(color: foreground),
           ),
+          if (message.component case final component?) ...[
+            const SizedBox(height: 10),
+            SizedBox(
+              width: double.infinity,
+              child: AssistantComponentView(component: component),
+            ),
+          ],
           if (failed) ...[
             const SizedBox(height: 6),
             Row(
