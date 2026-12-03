@@ -450,4 +450,155 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get transfersPendingLoadError =>
       'No pudimos revisar tus operaciones pendientes. Inténtalo de nuevo.';
+
+  @override
+  String get navHome => 'Inicio';
+
+  @override
+  String get navAssistant => 'Asistente';
+
+  @override
+  String get navProfile => 'Perfil';
+
+  @override
+  String get profileTitle => 'Perfil';
+
+  @override
+  String get profileLoadError => 'No pudimos cargar tu perfil.';
+
+  @override
+  String get profileDeviceTitle => 'Dispositivo';
+
+  @override
+  String get assistantTitle => 'Asistente financiero';
+
+  @override
+  String get assistantNewChat => 'Nueva conversación';
+
+  @override
+  String get assistantNewChatTitle => '¿Iniciar una nueva conversación?';
+
+  @override
+  String get assistantNewChatBody =>
+      'Se borrará la conversación actual. Si hay una respuesta en curso, se ignorará.';
+
+  @override
+  String get assistantNewChatConfirm => 'Iniciar';
+
+  @override
+  String get assistantNewChatCancel => 'Cancelar';
+
+  @override
+  String get assistantWelcomeTitle => 'Hola, soy tu asistente financiero';
+
+  @override
+  String get assistantWelcomeBody =>
+      'Puedo consultar tus cuentas y saldos, y ayudarte a aprender sobre educación financiera. No puedo realizar operaciones.';
+
+  @override
+  String get assistantSuggestionBalance => '¿Cuánto dinero tengo?';
+
+  @override
+  String get assistantSuggestionAccounts => 'Muéstrame mis cuentas activas.';
+
+  @override
+  String get assistantSuggestionSavedAmount => '¿Cuánto tengo ahorrado?';
+
+  @override
+  String get assistantSuggestionSaveMore => '¿Cómo puedo ahorrar más?';
+
+  @override
+  String get assistantInputHint => 'Escribe tu pregunta';
+
+  @override
+  String get assistantSend => 'Enviar mensaje';
+
+  @override
+  String assistantCharacterCount(int count, int max) {
+    return '$count/$max';
+  }
+
+  @override
+  String get assistantThinking => 'El asistente está escribiendo';
+
+  @override
+  String get assistantDisclaimer =>
+      'La IA puede cometer errores. Verifica la información importante.';
+
+  @override
+  String get assistantYou => 'Tú';
+
+  @override
+  String get assistantName => 'Asistente';
+
+  @override
+  String get assistantNotSent => 'No enviado';
+
+  @override
+  String get assistantRetry => 'Reintentar';
+
+  @override
+  String get assistantDiscard => 'Descartar mensaje';
+
+  @override
+  String get assistantErrorUnauthenticated =>
+      'Tu sesión no es válida. Inicia sesión de nuevo.';
+
+  @override
+  String get assistantErrorInvalidArgument =>
+      'No fue posible procesar tu mensaje. Descártalo e inténtalo con otro.';
+
+  @override
+  String get assistantErrorResourceExhausted =>
+      'Hay demasiadas solicitudes en este momento. Inténtalo de nuevo más tarde.';
+
+  @override
+  String get assistantErrorUnavailable =>
+      'El asistente no está disponible en este momento. Inténtalo de nuevo.';
+
+  @override
+  String get assistantErrorDeadlineExceeded =>
+      'El asistente tardó demasiado en responder. Inténtalo de nuevo.';
+
+  @override
+  String get assistantErrorInternal =>
+      'Ocurrió un error inesperado. Inténtalo de nuevo.';
+
+  @override
+  String get assistantErrorNetwork =>
+      'No fue posible comunicarse con el servidor. Revisa tu conexión e inténtalo de nuevo.';
+
+  @override
+  String get assistantErrorInvalidResponse =>
+      'Recibimos una respuesta no válida. Inténtalo de nuevo.';
+
+  @override
+  String get assistantSummaryTitle => 'Resumen de las cuentas consultadas';
+
+  @override
+  String get assistantSummaryTotalsTitle => 'Total por moneda';
+
+  @override
+  String get assistantSummaryAccountsTitle => 'Cuentas incluidas';
+
+  @override
+  String get assistantSummaryNote =>
+      'Información consultada al momento de responder.';
+
+  @override
+  String get assistantSummaryEmpty =>
+      'No hay cuentas que coincidan con la consulta.';
+
+  @override
+  String get assistantAccountListTitle => 'Cuentas consultadas';
+
+  @override
+  String get assistantAccountListEmpty =>
+      'No hay cuentas que coincidan con la consulta.';
+
+  @override
+  String get assistantPrimaryAccount => 'Cuenta principal';
+
+  @override
+  String get assistantAccountBalance => 'Saldo';
 }

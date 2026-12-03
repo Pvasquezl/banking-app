@@ -19,6 +19,9 @@ import 'features/device_management/domain/entities/device_support.dart';
 import 'features/device_management/domain/repositories/push_messaging.dart';
 import 'features/device_management/domain/use_cases/manage_notification_permission.dart';
 import 'features/device_management/presentation/state/device_providers.dart';
+import 'features/financial_assistant/data/data_sources/financial_assistant_functions_data_source.dart';
+import 'features/financial_assistant/data/repositories/financial_assistant_repository_impl.dart';
+import 'features/financial_assistant/presentation/state/financial_assistant_providers.dart';
 import 'features/login/data/data_sources/firebase_auth_data_source.dart';
 import 'features/login/data/repositories/auth_repository_impl.dart';
 import 'features/login/presentation/state/auth_providers.dart';
@@ -98,6 +101,11 @@ Future<void> main() async {
           ),
           push: push,
           support: support,
+        ),
+        ...financialAssistantOverrides(
+          FinancialAssistantRepositoryImpl(
+            FinancialAssistantFunctionsDataSource.firebase(),
+          ),
         ),
         ...notificationsOverrides(
           source: FcmForegroundMessageSource(),

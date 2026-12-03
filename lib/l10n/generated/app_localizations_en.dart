@@ -443,4 +443,153 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get transfersPendingLoadError =>
       'We could not check your pending operations. Try again.';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navAssistant => 'Assistant';
+
+  @override
+  String get navProfile => 'Profile';
+
+  @override
+  String get profileTitle => 'Profile';
+
+  @override
+  String get profileLoadError => 'We could not load your profile.';
+
+  @override
+  String get profileDeviceTitle => 'Device';
+
+  @override
+  String get assistantTitle => 'Financial assistant';
+
+  @override
+  String get assistantNewChat => 'New conversation';
+
+  @override
+  String get assistantNewChatTitle => 'Start a new conversation?';
+
+  @override
+  String get assistantNewChatBody =>
+      'The current conversation will be cleared. If a reply is in progress, it will be ignored.';
+
+  @override
+  String get assistantNewChatConfirm => 'Start';
+
+  @override
+  String get assistantNewChatCancel => 'Cancel';
+
+  @override
+  String get assistantWelcomeTitle => 'Hi, I\'m your financial assistant';
+
+  @override
+  String get assistantWelcomeBody =>
+      'I can look up your accounts and balances, and help you learn about financial education. I can\'t perform operations.';
+
+  @override
+  String get assistantSuggestionBalance => 'How much money do I have?';
+
+  @override
+  String get assistantSuggestionAccounts => 'Show me my active accounts.';
+
+  @override
+  String get assistantSuggestionSavedAmount => 'How much do I have in savings?';
+
+  @override
+  String get assistantSuggestionSaveMore => 'How can I save more money?';
+
+  @override
+  String get assistantInputHint => 'Type your question';
+
+  @override
+  String get assistantSend => 'Send message';
+
+  @override
+  String assistantCharacterCount(int count, int max) {
+    return '$count/$max';
+  }
+
+  @override
+  String get assistantThinking => 'The assistant is typing';
+
+  @override
+  String get assistantDisclaimer =>
+      'AI can make mistakes. Verify important information.';
+
+  @override
+  String get assistantYou => 'You';
+
+  @override
+  String get assistantName => 'Assistant';
+
+  @override
+  String get assistantNotSent => 'Not sent';
+
+  @override
+  String get assistantRetry => 'Retry';
+
+  @override
+  String get assistantDiscard => 'Discard message';
+
+  @override
+  String get assistantErrorUnauthenticated =>
+      'Your session is not valid. Sign in again.';
+
+  @override
+  String get assistantErrorInvalidArgument =>
+      'We could not process your message. Discard it and try another one.';
+
+  @override
+  String get assistantErrorResourceExhausted =>
+      'There are too many requests right now. Try again later.';
+
+  @override
+  String get assistantErrorUnavailable =>
+      'The assistant is not available right now. Try again.';
+
+  @override
+  String get assistantErrorDeadlineExceeded =>
+      'The assistant took too long to respond. Try again.';
+
+  @override
+  String get assistantErrorInternal =>
+      'An unexpected error occurred. Try again.';
+
+  @override
+  String get assistantErrorNetwork =>
+      'We could not reach the server. Check your connection and try again.';
+
+  @override
+  String get assistantErrorInvalidResponse =>
+      'We received an invalid response. Try again.';
+
+  @override
+  String get assistantSummaryTitle => 'Summary of the accounts consulted';
+
+  @override
+  String get assistantSummaryTotalsTitle => 'Total by currency';
+
+  @override
+  String get assistantSummaryAccountsTitle => 'Included accounts';
+
+  @override
+  String get assistantSummaryNote =>
+      'Information consulted at the time of the reply.';
+
+  @override
+  String get assistantSummaryEmpty => 'No accounts match the query.';
+
+  @override
+  String get assistantAccountListTitle => 'Accounts consulted';
+
+  @override
+  String get assistantAccountListEmpty => 'No accounts match the query.';
+
+  @override
+  String get assistantPrimaryAccount => 'Primary account';
+
+  @override
+  String get assistantAccountBalance => 'Balance';
 }

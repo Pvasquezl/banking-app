@@ -10,7 +10,11 @@ import '../state/notification_permission_notifier.dart';
 /// este dispositivo pasa a ser el principal y, después, explica y solicita el
 /// permiso de notificaciones. El permiso no altera el registro ni el principal.
 class DeviceStatusPanel extends ConsumerStatefulWidget {
-  const DeviceStatusPanel({super.key});
+  /// Con [handlesPrompts] en `false` solo muestra el estado: otra instancia ya
+  /// presenta los diálogos y no deben duplicarse.
+  const DeviceStatusPanel({this.handlesPrompts = true, super.key});
+
+  final bool handlesPrompts;
 
   @override
   ConsumerState<DeviceStatusPanel> createState() => _DeviceStatusPanelState();
@@ -25,16 +29,18 @@ class _DeviceStatusPanelState extends ConsumerState<DeviceStatusPanel>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    ref.listenManual(
-      deviceManagementProvider.select((s) => s.needsPrimaryConfirmation),
-      (_, needs) {
-        if (needs) _schedulePrompts();
-      },
-      fireImmediately: true,
-    );
-    ref.listenManual(notificationPromptDueProvider, (_, due) {
-      if (due) _schedulePrompts();
-    }, fireImmediately: true);
+    if (widget.handlesPrompts) {
+      ref.listenManual(
+        deviceManagementProvider.select((s) => s.needsPrimaryConfirmation),
+        (_, needs) {
+          if (needs) _schedulePrompts();
+        },
+        fireImmediately: true,
+      );
+      ref.listenManual(notificationPromptDueProvider, (_, due) {
+        if (due) _schedulePrompts();
+      }, fireImmediately: true);
+    }
     ref.listenManual(
       deviceManagementProvider.select(
         (s) => s.session.registration != null && s.session.failure == null,

@@ -865,6 +865,276 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'No pudimos revisar tus operaciones pendientes. Inténtalo de nuevo.'**
   String get transfersPendingLoadError;
+
+  /// No description provided for @navHome.
+  ///
+  /// In es, this message translates to:
+  /// **'Inicio'**
+  String get navHome;
+
+  /// No description provided for @navAssistant.
+  ///
+  /// In es, this message translates to:
+  /// **'Asistente'**
+  String get navAssistant;
+
+  /// No description provided for @navProfile.
+  ///
+  /// In es, this message translates to:
+  /// **'Perfil'**
+  String get navProfile;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Perfil'**
+  String get profileTitle;
+
+  /// No description provided for @profileLoadError.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos cargar tu perfil.'**
+  String get profileLoadError;
+
+  /// No description provided for @profileDeviceTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Dispositivo'**
+  String get profileDeviceTitle;
+
+  /// No description provided for @assistantTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Asistente financiero'**
+  String get assistantTitle;
+
+  /// No description provided for @assistantNewChat.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva conversación'**
+  String get assistantNewChat;
+
+  /// No description provided for @assistantNewChatTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Iniciar una nueva conversación?'**
+  String get assistantNewChatTitle;
+
+  /// No description provided for @assistantNewChatBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Se borrará la conversación actual. Si hay una respuesta en curso, se ignorará.'**
+  String get assistantNewChatBody;
+
+  /// No description provided for @assistantNewChatConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'Iniciar'**
+  String get assistantNewChatConfirm;
+
+  /// No description provided for @assistantNewChatCancel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar'**
+  String get assistantNewChatCancel;
+
+  /// No description provided for @assistantWelcomeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Hola, soy tu asistente financiero'**
+  String get assistantWelcomeTitle;
+
+  /// No description provided for @assistantWelcomeBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Puedo consultar tus cuentas y saldos, y ayudarte a aprender sobre educación financiera. No puedo realizar operaciones.'**
+  String get assistantWelcomeBody;
+
+  /// No description provided for @assistantSuggestionBalance.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cuánto dinero tengo?'**
+  String get assistantSuggestionBalance;
+
+  /// No description provided for @assistantSuggestionAccounts.
+  ///
+  /// In es, this message translates to:
+  /// **'Muéstrame mis cuentas activas.'**
+  String get assistantSuggestionAccounts;
+
+  /// No description provided for @assistantSuggestionSavedAmount.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cuánto tengo ahorrado?'**
+  String get assistantSuggestionSavedAmount;
+
+  /// No description provided for @assistantSuggestionSaveMore.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cómo puedo ahorrar más?'**
+  String get assistantSuggestionSaveMore;
+
+  /// No description provided for @assistantInputHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe tu pregunta'**
+  String get assistantInputHint;
+
+  /// No description provided for @assistantSend.
+  ///
+  /// In es, this message translates to:
+  /// **'Enviar mensaje'**
+  String get assistantSend;
+
+  /// Contador de caracteres del mensaje
+  ///
+  /// In es, this message translates to:
+  /// **'{count}/{max}'**
+  String assistantCharacterCount(int count, int max);
+
+  /// No description provided for @assistantThinking.
+  ///
+  /// In es, this message translates to:
+  /// **'El asistente está escribiendo'**
+  String get assistantThinking;
+
+  /// No description provided for @assistantDisclaimer.
+  ///
+  /// In es, this message translates to:
+  /// **'La IA puede cometer errores. Verifica la información importante.'**
+  String get assistantDisclaimer;
+
+  /// No description provided for @assistantYou.
+  ///
+  /// In es, this message translates to:
+  /// **'Tú'**
+  String get assistantYou;
+
+  /// No description provided for @assistantName.
+  ///
+  /// In es, this message translates to:
+  /// **'Asistente'**
+  String get assistantName;
+
+  /// No description provided for @assistantNotSent.
+  ///
+  /// In es, this message translates to:
+  /// **'No enviado'**
+  String get assistantNotSent;
+
+  /// No description provided for @assistantRetry.
+  ///
+  /// In es, this message translates to:
+  /// **'Reintentar'**
+  String get assistantRetry;
+
+  /// No description provided for @assistantDiscard.
+  ///
+  /// In es, this message translates to:
+  /// **'Descartar mensaje'**
+  String get assistantDiscard;
+
+  /// No description provided for @assistantErrorUnauthenticated.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu sesión no es válida. Inicia sesión de nuevo.'**
+  String get assistantErrorUnauthenticated;
+
+  /// No description provided for @assistantErrorInvalidArgument.
+  ///
+  /// In es, this message translates to:
+  /// **'No fue posible procesar tu mensaje. Descártalo e inténtalo con otro.'**
+  String get assistantErrorInvalidArgument;
+
+  /// No description provided for @assistantErrorResourceExhausted.
+  ///
+  /// In es, this message translates to:
+  /// **'Hay demasiadas solicitudes en este momento. Inténtalo de nuevo más tarde.'**
+  String get assistantErrorResourceExhausted;
+
+  /// No description provided for @assistantErrorUnavailable.
+  ///
+  /// In es, this message translates to:
+  /// **'El asistente no está disponible en este momento. Inténtalo de nuevo.'**
+  String get assistantErrorUnavailable;
+
+  /// No description provided for @assistantErrorDeadlineExceeded.
+  ///
+  /// In es, this message translates to:
+  /// **'El asistente tardó demasiado en responder. Inténtalo de nuevo.'**
+  String get assistantErrorDeadlineExceeded;
+
+  /// No description provided for @assistantErrorInternal.
+  ///
+  /// In es, this message translates to:
+  /// **'Ocurrió un error inesperado. Inténtalo de nuevo.'**
+  String get assistantErrorInternal;
+
+  /// No description provided for @assistantErrorNetwork.
+  ///
+  /// In es, this message translates to:
+  /// **'No fue posible comunicarse con el servidor. Revisa tu conexión e inténtalo de nuevo.'**
+  String get assistantErrorNetwork;
+
+  /// No description provided for @assistantErrorInvalidResponse.
+  ///
+  /// In es, this message translates to:
+  /// **'Recibimos una respuesta no válida. Inténtalo de nuevo.'**
+  String get assistantErrorInvalidResponse;
+
+  /// No description provided for @assistantSummaryTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Resumen de las cuentas consultadas'**
+  String get assistantSummaryTitle;
+
+  /// No description provided for @assistantSummaryTotalsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Total por moneda'**
+  String get assistantSummaryTotalsTitle;
+
+  /// No description provided for @assistantSummaryAccountsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuentas incluidas'**
+  String get assistantSummaryAccountsTitle;
+
+  /// No description provided for @assistantSummaryNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Información consultada al momento de responder.'**
+  String get assistantSummaryNote;
+
+  /// No description provided for @assistantSummaryEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay cuentas que coincidan con la consulta.'**
+  String get assistantSummaryEmpty;
+
+  /// No description provided for @assistantAccountListTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuentas consultadas'**
+  String get assistantAccountListTitle;
+
+  /// No description provided for @assistantAccountListEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay cuentas que coincidan con la consulta.'**
+  String get assistantAccountListEmpty;
+
+  /// No description provided for @assistantPrimaryAccount.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuenta principal'**
+  String get assistantPrimaryAccount;
+
+  /// No description provided for @assistantAccountBalance.
+  ///
+  /// In es, this message translates to:
+  /// **'Saldo'**
+  String get assistantAccountBalance;
 }
 
 class _AppLocalizationsDelegate
